@@ -61,5 +61,5 @@
 // USB descriptor strings
 #define MANUF_STR           "wagiminator"
 #define PROD_STR            "CH32X033 Logic Analyzer"
-#define SERIAL_STR          "CH32X035SRPICO"
+#define SERIAL_STR          "CH32X033SRPICO"
 #define INTERF_STR          "CDC-Serial"
