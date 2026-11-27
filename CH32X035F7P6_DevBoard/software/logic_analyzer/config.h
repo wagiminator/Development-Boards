@@ -4,7 +4,7 @@
 //
 // Description:
 // ------------
-// 8-channel logic analyzer for the CH32X033 development board. It speaks the serial
+// 8-channel logic analyzer for the CH32X035 development board. It speaks the serial
 // protocol of the sigrok-pico firmware via USB CDC, so it works with PulseView and
 // sigrok-cli (driver "raspberrypi-pico") and with the Signal Analyzer web app.
 //

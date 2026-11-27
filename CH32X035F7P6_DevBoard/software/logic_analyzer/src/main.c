@@ -10,7 +10,7 @@
 //
 // Description:
 // ------------
-// 8-channel logic analyzer on the CH32X033 development board. The inputs PA0..PA7 are
+// 8-channel logic analyzer on the CH32X035 development board. The inputs PA0..PA7 are
 // sampled by DMA, which is clocked by timer TIM2, and the samples are sent run-length
 // encoded via USB CDC. The device speaks the serial protocol of the sigrok-pico
 // firmware (the "raspberrypi-pico" driver of libsigrok), so it can be used with
