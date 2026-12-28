@@ -64,6 +64,8 @@ Programmer and chip are detected automatically. On Linux, grant access permissio
 
 Alternatively, you can use the [SWD Programmer web app](https://wagiminator.github.io/apps/swdprog/) directly in your web browser (Chrome, Edge or Opera on a desktop computer) without installing any software.
 
+If you prefer a program with a graphical user interface, use the native app [SWD Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/SWDProg) for Linux, Windows and macOS. It needs neither Python nor a web browser.
+
 ### Alternative Software Tools
 - [pyOCD](https://pyocd.io/) (`pyocd load firmware.bin -t atsamd21e18a`)
 - [OpenOCD](https://openocd.org/)
@@ -145,6 +147,7 @@ The following examples are included. They use the [MCU Templates](https://github
 - [Arduino SAMD Core](https://github.com/arduino/ArduinoCore-samd)
 - [MattairTech SAMD Core](https://github.com/mattairtech/ArduinoCore-samd)
 - [SWD Programmer Web App](https://wagiminator.github.io/apps/swdprog/)
+- [SWD Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/SWDProg)
 
 ![ATSAMD21E_DevBoard_pic2.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/ATSAMD21E_DevBoard/documentation/ATSAMD21E_DevBoard_pic2.jpg)
 ![ATSAMD21E_DevBoard_pic3.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/ATSAMD21E_DevBoard/documentation/ATSAMD21E_DevBoard_pic3.jpg)

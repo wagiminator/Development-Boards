@@ -74,6 +74,8 @@ puyaisp -f firmware.bin
 
 Alternatively, you can use the [PUYA ISP web app](https://wagiminator.github.io/apps/puyaisp/) directly in your web browser (Chrome, Edge or Opera on a desktop computer) without installing any software.
 
+If you prefer a program with a graphical user interface, use the native app [PUYA ISP Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/PuyaISP) for Linux, Windows and macOS. It needs neither Python nor a web browser.
+
 ## Serial Wire Debug Interface (SWD)
 The MCU can also be programmed and debugged via the SWD interface using an SWD programmer such as DAPLink/CMSIS-DAP, ST-Link V2, J-Link or the Raspberry Pi Debug Probe. Connect the programmer to the SWDIO (PA13) and SWCLK (PA14) pins of the board.
 
@@ -99,6 +101,8 @@ tinyocd -f firmware.bin
 Programmer and chip are detected automatically. On Linux, grant access permissions for the programmer as described in the [tinyocd documentation](https://pypi.org/project/tinyocd/).
 
 Alternatively, you can use the [SWD Programmer web app](https://wagiminator.github.io/apps/swdprog/) directly in your web browser (Chrome, Edge or Opera on a desktop computer) without installing any software.
+
+If you prefer a program with a graphical user interface, use the native app [SWD Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/SWDProg) for Linux, Windows and macOS. It needs neither Python nor a web browser.
 
 ### Alternative Software Tools
 - [pyOCD](https://pyocd.io/) (`pyocd load firmware.bin -t py32f002ax5`)
@@ -164,7 +168,9 @@ The following examples are included. They use the [MCU Templates](https://github
 - [Jay Carlson's Article](https://jaycarlson.net/2023/02/04/the-cheapest-flash-microcontroller-you-can-buy-is-actually-an-arm-cortex-m0/)
 - [EEVblog PY32F002A](https://www.eevblog.com/forum/microcontrollers/$0-11-py32f002a-m0-24mhz-320kb-actually-324kb-more-peripherals/)
 - [PUYA ISP Web App](https://wagiminator.github.io/apps/puyaisp/)
+- [PUYA ISP Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/PuyaISP)
 - [SWD Programmer Web App](https://wagiminator.github.io/apps/swdprog/)
+- [SWD Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/SWDProg)
 
 ![PY32F002AF15P_DevBoard_pic2.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/PY32F002AF15P_DevBoard/documentation/PY32F002AF15P_DevBoard_pic2.jpg)
 ![PY32F002AF15P_DevBoard_pic5.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/PY32F002AF15P_DevBoard/documentation/PY32F002AF15P_DevBoard_pic5.jpg)

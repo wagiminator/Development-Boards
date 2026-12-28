@@ -2,6 +2,7 @@
 Collection of various development boards for some entry-level microcontrollers and accompanying example software. Some additional tools can be found here:
 - [MCU Templates](https://github.com/wagiminator/MCU-Templates)
 - [MCU Flash Tools](https://github.com/wagiminator/MCU-Flash-Tools)
+- [Native Flash Apps](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps) (graphical flash tools for Linux, Windows and macOS)
 
 ## [CH55xG Development Board](https://github.com/wagiminator/Development-Boards/tree/main/CH55xG_DevBoard)
 Development board for the CH551G, CH552G and CH554G low-cost 8-bit 8051 core microcontrollers with native USB 2.0 and Arduino IDE support.

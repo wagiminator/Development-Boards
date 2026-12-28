@@ -74,6 +74,8 @@ chprog firmware.bin
 
 Alternatively, you can use the [chprog web app](https://wagiminator.github.io/apps/chprog/) directly in your web browser (Chrome, Edge or Opera on a desktop computer) without installing any software.
 
+If you prefer a program with a graphical user interface, use the native app [WCH USB Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/CHProg) for Linux, Windows and macOS. It needs neither Python nor a web browser. On Windows, it requires the WinUSB driver for the bootloader, which can be installed with [Zadig](https://zadig.akeo.ie/).
+
 ### Alternative Software Tools
 - [WCHISPTool](https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html) - official closed-source tool by WCH (Windows only)
 - [isp55e0](https://github.com/frank-zago/isp55e0)
@@ -108,7 +110,7 @@ WCH-LinkE      DevBoard
 ```
 
 If the blue LED on the WCH-LinkE remains illuminated once it is connected to the USB port, it means that the device is currently in ARM mode and must be switched to RISC-V mode initially. There are a few ways to accomplish this:
-- You can use the Python tool [rvprog](https://pypi.org/project/rvprog/) (with -v option) or the [rvprog web app](https://wagiminator.github.io/apps/rvprog/).
+- You can use the Python tool [rvprog](https://pypi.org/project/rvprog/) (with -v option), the [rvprog web app](https://wagiminator.github.io/apps/rvprog/) or the native app [WCH RISC-V Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/RVProg).
 - Alternatively, you can select "WCH-LinkRV" in the software provided by WCH, such as MounRiver Studio or WCH-LinkUtility.
 - Another option is to hold down the ModeS button on the device while plugging it into the USB port.
 
@@ -129,6 +131,8 @@ rvprog -f firmware.bin
 ```
 
 Alternatively, you can use the [rvprog web app](https://wagiminator.github.io/apps/rvprog/) directly in your web browser (Chrome, Edge or Opera on a desktop computer) without installing any software.
+
+If you prefer a program with a graphical user interface, use the native app [WCH RISC-V Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/RVProg) for Linux, Windows and macOS. It needs neither Python nor a web browser.
 
 ### Alternative Software Tools
 - [WCH-LinkUtility](https://www.wch.cn/downloads/WCH-LinkUtility_ZIP.html) - official closed-source tool by WCH (Windows only)
@@ -218,7 +222,9 @@ The PIOC examples show how to use the programmable protocol I/O controller (PIOC
 - [WCH-Link user manual](https://www.wch-ic.com/downloads/WCH-LinkUserManual_PDF.html)
 - [WCH Official Store on AliExpress](https://wchofficialstore.aliexpress.com)
 - [chprog Web App](https://wagiminator.github.io/apps/chprog/)
+- [WCH USB Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/CHProg)
 - [rvprog Web App](https://wagiminator.github.io/apps/rvprog/)
+- [WCH RISC-V Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/RVProg)
 
 ![CH32X033F8P6_DevBoard_pic2.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/CH32X033F8P6_DevBoard/documentation/CH32X033F8P6_DevBoard_pic2.jpg)
 ![CH32X033F8P6_DevBoard_pic3.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/CH32X033F8P6_DevBoard/documentation/CH32X033F8P6_DevBoard_pic3.jpg)

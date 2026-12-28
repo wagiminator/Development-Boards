@@ -65,7 +65,7 @@ WCH-LinkE      DevBoard
 The board can be powered by the WCH-LinkE (3V3) or via its own power supply. In the latter case, do not connect the 3V3 line.
 
 If the blue LED on the WCH-LinkE remains illuminated once it is connected to the USB port, it means that the device is currently in ARM mode and must be switched to RISC-V mode initially. There are a few ways to accomplish this:
-- You can use the Python tool [rvprog](https://pypi.org/project/rvprog/) (with -v option) or the [rvprog web app](https://wagiminator.github.io/apps/rvprog/).
+- You can use the Python tool [rvprog](https://pypi.org/project/rvprog/) (with -v option), the [rvprog web app](https://wagiminator.github.io/apps/rvprog/) or the native app [WCH RISC-V Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/RVProg).
 - Alternatively, you can select "WCH-LinkRV" in the software provided by WCH, such as MounRiver Studio or WCH-LinkUtility.
 - Another option is to hold down the ModeS button on the device while plugging it into the USB port.
 
@@ -86,6 +86,8 @@ rvprog -f firmware.bin
 ```
 
 Alternatively, you can use the [rvprog web app](https://wagiminator.github.io/apps/rvprog/) directly in your web browser (Chrome, Edge or Opera on a desktop computer) without installing any software.
+
+If you prefer a program with a graphical user interface, use the native app [WCH RISC-V Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/RVProg) for Linux, Windows and macOS. It needs neither Python nor a web browser.
 
 ### Alternative Software Tools
 - [WCH-LinkUtility](https://www.wch.cn/downloads/WCH-LinkUtility_ZIP.html) - official closed-source tool by WCH (Windows only)
@@ -149,6 +151,7 @@ The following examples are included. They use the [MCU Templates](https://github
 - [WCH-Link user manual](https://www.wch-ic.com/downloads/WCH-LinkUserManual_PDF.html)
 - [WCH Official Store on AliExpress](https://wchofficialstore.aliexpress.com)
 - [rvprog Web App](https://wagiminator.github.io/apps/rvprog/)
+- [WCH RISC-V Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/RVProg)
 
 ![CH32V003F4P6_DevBoard_VUSB_pic2.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/CH32V003F4P6_DevBoard_VUSB/documentation/CH32V003F4P6_DevBoard_VUSB_pic2.jpg)
 ![CH32V003F4P6_DevBoard_VUSB_pic3.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/CH32V003F4P6_DevBoard_VUSB/documentation/CH32V003F4P6_DevBoard_VUSB_pic3.jpg)

@@ -61,6 +61,10 @@ stc8isp -p /dev/ttyUSB0 -t 24000000 -f firmware.bin
 
 The `-p` option sets the serial port of the USB-to-serial converter (e.g. COM3 on Windows), the `-t` option trims the internal oscillator to the given frequency.
 
+Alternatively, you can use the [STC ISP Programmer web app](https://wagiminator.github.io/apps/stcisp/) directly in your web browser (Chrome, Edge or Opera on a desktop computer) without installing any software.
+
+If you prefer a program with a graphical user interface, use the native app [STC ISP Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/STCISP) for Linux, Windows and macOS. It needs neither Python nor a web browser.
+
 ### Alternative Software Tools
 - [STC-ISP](https://www.stcmicro.com/rjxz.html) - official closed-source tool by STC (Windows only)
 - [stcgal](https://github.com/grigorig/stcgal)
@@ -114,6 +118,8 @@ Some of the older examples (e.g. adc_vdd, blink, debug) are not yet based on the
 - [STC-ISP Software](https://www.stcmicro.com/rjxz.html)
 - [MCU Templates](https://github.com/wagiminator/MCU-Templates)
 - [MCU Flash Tools](https://github.com/wagiminator/MCU-Flash-Tools)
+- [STC ISP Programmer Web App](https://wagiminator.github.io/apps/stcisp/)
+- [STC ISP Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/STCISP)
 - [Arduino Support](https://github.com/chayanforyou/Arduino-STC8)
 
 ![STC8H1K08_DevBoard_pic2.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/STC8H1K08_DevBoard/documentation/STC8H1K08_DevBoard_pic2.jpg)

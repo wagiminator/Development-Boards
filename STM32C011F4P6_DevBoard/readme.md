@@ -73,6 +73,8 @@ On STM32C0x1 microcontrollers, the BOOT0 pin is initially disabled. When the chi
 
 Alternatively, you can use the [STM32 ISP web app](https://wagiminator.github.io/apps/stm32isp/) directly in your web browser (Chrome, Edge or Opera on a desktop computer) without installing any software.
 
+If you prefer a program with a graphical user interface, use the native app [STM32 ISP Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/STM32ISP) for Linux, Windows and macOS. It needs neither Python nor a web browser.
+
 ## Serial Wire Debug Interface (SWD)
 The MCU can also be programmed and debugged via the SWD interface using an SWD programmer such as DAPLink/CMSIS-DAP, ST-Link V2, J-Link or the Raspberry Pi Debug Probe. Connect the programmer to the SWDIO (PA13) and SWCLK (PA14) pins of the board.
 
@@ -98,6 +100,8 @@ tinyocd -f firmware.bin
 Programmer and chip are detected automatically. On Linux, grant access permissions for the programmer as described in the [tinyocd documentation](https://pypi.org/project/tinyocd/).
 
 Alternatively, you can use the [SWD Programmer web app](https://wagiminator.github.io/apps/swdprog/) directly in your web browser (Chrome, Edge or Opera on a desktop computer) without installing any software.
+
+If you prefer a program with a graphical user interface, use the native app [SWD Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/SWDProg) for Linux, Windows and macOS. It needs neither Python nor a web browser.
 
 ### Alternative Software Tools
 - [pyOCD](https://pyocd.io/) (`pyocd load firmware.bin -t stm32c011f4px`)
@@ -155,7 +159,9 @@ Some of the older examples (e.g. adc, backup, blink) are not yet based on the cu
 - [STM32duino](https://github.com/stm32duino/Arduino_Core_STM32)
 - [ST-Link Software](https://www.st.com/en/development-tools/st-link-v2.html#tools-software)
 - [STM32 ISP Web App](https://wagiminator.github.io/apps/stm32isp/)
+- [STM32 ISP Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/STM32ISP)
 - [SWD Programmer Web App](https://wagiminator.github.io/apps/swdprog/)
+- [SWD Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/SWDProg)
 
 ![STM32C011F4P6_DevBoard_pic2.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/STM32C011F4P6_DevBoard/documentation/STM32C011F4P6_DevBoard_pic2.jpg)
 ![STM32C011F4P6_DevBoard_pic3.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/STM32C011F4P6_DevBoard/documentation/STM32C011F4P6_DevBoard_pic3.jpg)

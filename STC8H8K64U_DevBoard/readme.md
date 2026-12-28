@@ -77,6 +77,7 @@ The `-t` option trims the internal oscillator to the given frequency.
 
 ### Alternative Software Tools
 - [STC-ISP](https://www.stcmicro.com/rjxz.html) - official closed-source tool by STC (Windows only)
+- [STC ISP Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/STCISP) - native app for Linux, Windows and macOS, also available as [web app](https://wagiminator.github.io/apps/stcisp/); works via UART only (USB-to-serial converter on P3.0/P3.1), not via the USB bootloader
 
 # Software Development Tools
 ## Open-Source SDCC Toolchain
@@ -127,6 +128,8 @@ Some of the older examples (e.g. blink, pwm_fade, reset) are not yet based on th
 - [STC-ISP Software](https://www.stcmicro.com/rjxz.html)
 - [MCU Templates](https://github.com/wagiminator/MCU-Templates)
 - [MCU Flash Tools](https://github.com/wagiminator/MCU-Flash-Tools)
+- [STC ISP Programmer Web App](https://wagiminator.github.io/apps/stcisp/)
+- [STC ISP Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/STCISP)
 - [Arduino Support](https://github.com/chayanforyou/Arduino-STC8)
 
 ![STC8H8K64U_DevBoard_pic2.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/STC8H8K64U_DevBoard/documentation/STC8H8K64U_DevBoard_pic2.jpg)

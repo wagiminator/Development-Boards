@@ -76,6 +76,8 @@ chprog firmware.bin
 
 Alternatively, you can use the [chprog web app](https://wagiminator.github.io/apps/chprog/) directly in your web browser (Chrome, Edge or Opera on a desktop computer) without installing any software.
 
+If you prefer a program with a graphical user interface, use the native app [WCH USB Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/CHProg) for Linux, Windows and macOS. It needs neither Python nor a web browser. On Windows, it requires the WinUSB driver for the bootloader, which can be installed with [Zadig](https://zadig.akeo.ie/).
+
 ### Alternative Software Tools
 - [WCHISPTool](https://www.wch.cn/downloads/WCHISPTool_Setup_exe.html) - official closed-source tool by WCH (Windows only)
 - [isp55e0](https://github.com/frank-zago/isp55e0)
@@ -142,6 +144,7 @@ Some of the older examples (e.g. blink, bootkey, capsblock) are not yet based on
 - [CH554 Datasheet](https://www.wch-ic.com/downloads/CH554DS1_PDF.html)
 - [WCH Official Store on AliExpress](https://wchofficialstore.aliexpress.com)
 - [chprog Web App](https://wagiminator.github.io/apps/chprog/)
+- [WCH USB Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/CHProg)
 
 ![CH55xE_DevStick_pic2.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/CH55xE_DevStick/documentation/CH55xE_DevStick_pic2.jpg)
 ![CH55xE_DevStick_pic3.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/CH55xE_DevStick/documentation/CH55xE_DevStick_pic3.jpg)

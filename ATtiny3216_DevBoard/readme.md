@@ -73,6 +73,8 @@ The `-t` option sets the oscillator fuse matching the clock frequency.
 
 Alternatively, you can use the [AVR Serial UPDI Programmer web app](https://wagiminator.github.io/apps/serialupdi/) directly in your web browser (Chrome, Edge or Opera on a desktop computer) without installing any software.
 
+If you prefer a program with a graphical user interface, use the native app [AVR Serial UPDI Programmer](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/SerialUPDI) for Linux, Windows and macOS. It needs neither Python nor a web browser.
+
 ### Alternative Software Tools
 - [megaupdi](https://pypi.org/project/megaupdi/) - big brother of tinyupdi for all AVRs with UPDI
 - [AVRDUDE](https://github.com/avrdudes/avrdude) (programmer `serialupdi`)
@@ -144,6 +146,7 @@ The following examples are included. They use the [MCU Templates](https://github
 - [The ATtiny 2-Series](http://www.technoblogy.com/show?3UKF)
 - [megaTinyCore](https://github.com/SpenceKonde/megaTinyCore)
 - [AVR Serial UPDI Programmer Web App](https://wagiminator.github.io/apps/serialupdi/)
+- [AVR Serial UPDI Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/SerialUPDI)
 - [AVR Programmer](https://github.com/wagiminator/AVR-Programmer)
 
 ![ATtiny3216_DevBoard_pic2.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/ATtiny3216_DevBoard/documentation/ATtiny3216_DevBoard_pic2.jpg)
