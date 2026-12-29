@@ -21,7 +21,7 @@
 // -------------------------
 // - Chip:  CH551, CH552 or CH554
 // - Clock: 16 MHz internal
-// - Adjust the firmware parameters in src/config.h if necessary.
+// - Adjust the firmware parameters in config.h if necessary.
 // - Make sure SDCC toolchain and Python3 with chprog (via pip) are installed. In
 //   addition, Linux requires access rights to the USB bootloader.
 // - Press BOOT button on the board and keep it pressed while connecting it via USB
@@ -33,7 +33,7 @@
 // ===================================================================================
 // Libraries, Definitions and Macros
 // ===================================================================================
-#include "config.h"             // user configurations
+#include "../config.h"          // user configurations
 #include "system.h"             // system functions
 #include "delay.h"              // delay functions
 #include "gpio.h"               // GPIO functions

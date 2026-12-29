@@ -19,7 +19,7 @@
 #include <stdint.h>
 #include "gpio.h"
 #include "delay.h"
-#include "config.h"
+#include "../config.h"
 
 #define NEO_init()  do {PIN_low(PIN_NEO);PIN_output(PIN_NEO);} while(0) // init NeoPixels
 #define NEO_latch() DLY_us(281)                           // latch colors

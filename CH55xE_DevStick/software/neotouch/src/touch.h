@@ -44,7 +44,7 @@
 #include <stdint.h>
 #include "ch554.h"
 #include "gpio.h"
-#include "config.h"
+#include "../config.h"
 
 // Pin to touch channel conversion
 #define TOUCH_channel(PIN) \

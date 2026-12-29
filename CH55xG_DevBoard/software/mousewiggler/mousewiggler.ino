@@ -15,7 +15,7 @@
 // ---------------------------------------------
 // - Make sure you have installed ch55xduino v0.0.16 (!!!):
 //   https://github.com/DeqingSun/ch55xduino
-// - Copy the .ino and .c files as well as the /src folder together into one folder
+// - Copy the .ino file, config.h and the /src folder together into one folder
 //   and name it like the .ino file. Open the .ino file in the Arduino IDE. Go to 
 //   "Tools -> Board -> CH55x Boards -> CH552 Board". Under "Tools" select the 
 //   following board options:
