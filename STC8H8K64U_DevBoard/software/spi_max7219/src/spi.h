@@ -1,11 +1,13 @@
 // ===================================================================================
-// Basic SPI Master Functions for STC8H Microcontrollers                      * v1.1 *
+// Basic SPI Master Functions for STC8H Microcontrollers                      * v1.2 *
 // ===================================================================================
 //
 // Functions available:
 // --------------------
 // SPI_init()               Init SPI with defined clock rate (see below)
 // SPI_transfer(d)          Transmit and receive one data byte
+// SPI_write(d)             Transmit one data byte
+// SPI_read()               Receive one data byte
 //
 // SPI_ready()              Check if SPI is ready for transfer
 // SPI_enable()             Enable SPI module
@@ -83,3 +85,6 @@ inline uint8_t SPI_transfer(uint8_t data) {
   while(!(SPSTAT & 0x80));              // wait for transfer to complete
   return SPDAT;                         // return received byte
 }
+
+#define SPI_write(d)    SPI_transfer(d)       // transmit byte
+#define SPI_read()      SPI_transfer(0xFF)    // receive byte

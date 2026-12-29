@@ -40,7 +40,7 @@ void I2C_start(uint8_t addr);   // I2C start transmission, addr must contain R/W
 void I2C_write(uint8_t data);   // I2C transmit one data byte via I2C
 void I2C_stop(void);            // I2C stop transmission
 
-void I2C_writeBuffer(uint8_t* buf, uint16_t len);
+void I2C_writeBuffer(const uint8_t* buf, uint16_t len);
 
 #define I2C_sendBuffer(addr,buf,len)  do {I2C_start(addr); I2C_writeBuffer(buf,len);} while(0)
 

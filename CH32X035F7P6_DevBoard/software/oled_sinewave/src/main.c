@@ -44,7 +44,7 @@ const char Message[] = MESSAGE;
 // Global variables
 uint8_t sine_ptr;                             // sine wave table pointer
 uint8_t msg_ptr;                              // message pointer
-uint8_t shift;                                // character shif
+uint8_t shift;                                // character shift
 
 // ===================================================================================
 // Sine Wave Look Up Table (quarter wave, amplitude 23, 32 points as nibbles in 16 bytes)

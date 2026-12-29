@@ -131,8 +131,6 @@ You can use [STM32duino](https://github.com/stm32duino/Arduino_Core_STM32) as an
 # Example Software
 The following examples are included. They use the [MCU Templates](https://github.com/wagiminator/MCU-Templates) and their libraries. By default, the firmware is uploaded with `make flash` via the UART bootloader (stm32isp). The serial interface (UART) is connected to the integrated USB-to-serial converter.
 
-Some of the older examples (e.g. adc, backup, blink) are not yet based on the current MCU Templates. They contain their own copy of the flash tool in the *tools* folder, which is called via `python3` by the makefile. They can also be uploaded with the pip version of the tool.
-
 | Example | Description |
 |:-|:-|
 | [adc](https://github.com/wagiminator/Development-Boards/tree/main/STM32C011F4P6_DevBoard/software/adc) | ADC example including supply voltage and temperature measurement. |

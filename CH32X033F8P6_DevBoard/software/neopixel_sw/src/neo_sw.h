@@ -1,5 +1,5 @@
 // ===================================================================================
-// Basic NeoPixel Functions using Software Bit-banging for CH32X035/X034/X033 * v1.0 *
+// Basic NeoPixel Functions using Software Bit-banging for CH32X035/X034/X033 * v1.2 *
 // ===================================================================================
 //
 // Basic control functions for 800kHz addressable LEDs (NeoPixel). A simplified 
@@ -23,6 +23,7 @@
 // - Set pin, number of pixels, and pixel type in the parameters below!
 // - Pin numbers must be [0..15].
 // - System clock frequency must be 48MHz, 24MHz, 16MHz, or 12MHz.
+// - Interrupts are disabled during NEO_update().
 //
 // 2023 by Stefan Wagner:   https://github.com/wagiminator
 

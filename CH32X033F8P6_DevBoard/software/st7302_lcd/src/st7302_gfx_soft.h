@@ -1,5 +1,5 @@
 // ===================================================================================
-// ST7302 250x122 Pixels Monochrome Low-Power LCD Graphics Functions          * v1.1 *
+// ST7302 250x122 Pixels Monochrome Low-Power LCD Graphics Functions          * v1.2 *
 // ===================================================================================
 //
 // Functions available:
@@ -158,5 +158,5 @@ void LCD_printSegment(uint16_t value, uint8_t digits, uint8_t lead, uint8_t deci
 #endif
 
 #ifdef __cplusplus
-};
+}
 #endif

@@ -15,7 +15,7 @@
 //
 // Compilation Instructions:
 // -------------------------
-// - Make sure GCC toolchain (gcc-arm-none-eabi) and Python3 with PySerial is
+// - Make sure GCC toolchain (gcc-arm-none-eabi) and Python3 with stm32isp is
 //   installed. If necessary, a driver for the USB-to-serial converter used must
 //   be installed.
 // - Connect your MCU board via USB to your PC.

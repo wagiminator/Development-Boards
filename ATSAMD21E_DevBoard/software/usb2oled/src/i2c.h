@@ -6,7 +6,7 @@
 // --------------------
 // I2C_init()               Init I2C with defined clock rate (see below)
 // I2C_start(addr)          I2C start transmission, addr must contain R/W bit
-//                          (call again without stop for a repeated start)
+// I2C_restart(addr)        I2C restart transmission, addr must contain R/W bit
 // I2C_write(b)             I2C transmit one data byte via I2C
 // I2C_read(ack)            I2C receive one data byte (set ack=0 for last byte)
 // I2C_stop()               I2C stop transmission
@@ -198,9 +198,10 @@ void I2C_write(uint8_t data);     // I2C transmit one data byte via I2C
 uint8_t I2C_read(uint8_t ack);    // I2C receive one data byte from the slave
 uint8_t I2C_nack(void);           // check if last byte was not acknowledged
 
-void I2C_writeBuffer(uint8_t* buf, uint16_t len);
+void I2C_writeBuffer(const uint8_t* buf, uint16_t len);
 void I2C_readBuffer(uint8_t* buf, uint16_t len);
 
+#define I2C_restart       I2C_start
 #define I2C_sendBuffer(addr,buf,len)  (I2C_start(addr), I2C_writeBuffer(buf,len))
 #define I2C_getBuffer(addr,buf,len)   (I2C_start(addr), I2C_readBuffer(buf,len))
 

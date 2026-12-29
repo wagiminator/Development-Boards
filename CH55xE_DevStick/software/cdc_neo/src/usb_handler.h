@@ -1,5 +1,5 @@
 // ===================================================================================
-// USB Handler for CH551, CH552 and CH554                                     * v1.5 *
+// USB Handler for CH551, CH552 and CH554                                     * v1.6 *
 // ===================================================================================
 
 #pragma once
@@ -14,7 +14,7 @@
 extern volatile uint8_t  USB_SetupReq, USB_SetupTyp;
 extern volatile uint16_t USB_SetupLen;
 extern volatile __bit    USB_ENUM_OK;
-extern __code uint8_t*   USB_pDescr;
+extern __code uint8_t* __data USB_pDescr;
 
 // ===================================================================================
 // Custom External USB Handler Functions

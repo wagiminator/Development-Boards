@@ -1,5 +1,5 @@
 // ===================================================================================
-// Basic System Functions for CH551, CH552 and CH554                          * v1.7 *
+// Basic System Functions for CH551, CH552 and CH554                          * v1.8 *
 // ===================================================================================
 //
 // System clock (CLK) functions available:
@@ -147,6 +147,7 @@ inline void CLK_internal(void) {
 }
 
 #define CLK_inernal       CLK_internal          // old (misspelled) name
+#define CLK_init          CLK_config            // alias (name in the other templates)
 
 // ===================================================================================
 // Watchdog Timer (WDT) Functions

@@ -1,5 +1,5 @@
 // ===================================================================================
-// Software I2C Master Functions for CH32X035/X034/X033                       * v1.2 *
+// Software I2C Master Functions for CH32X035/X034/X033                       * v1.3 *
 // ===================================================================================
 //
 // Simple I2C bitbanging. ACK bit of the slave is ignored. Clock stretching by the 
@@ -30,7 +30,11 @@
 extern "C" {
 #endif
 
-#include "config.h"
+#if defined(__has_include)
+  #if __has_include("config.h")
+    #include "config.h"           // may define PIN_SDA/PIN_SCL
+  #endif
+#endif
 #include "system.h"
 #include "gpio.h"
 
@@ -49,7 +53,7 @@ void I2C_stop(void);              // I2C stop transmission
 void I2C_write(uint8_t data);     // I2C transmit one data byte to the slave
 uint8_t I2C_read(uint8_t ack);    // I2C receive one data byte from the slave
 
-void I2C_writeBuffer(uint8_t* buf, uint16_t len);
+void I2C_writeBuffer(const uint8_t* buf, uint16_t len);
 void I2C_readBuffer(uint8_t* buf, uint16_t len);
 
 #define I2C_sendBuffer(addr,buf,len)  {I2C_start(addr); I2C_writeBuffer(buf,len);}

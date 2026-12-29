@@ -1,5 +1,5 @@
 // ===================================================================================
-// Millis Functions for SAMD11 (using timer/counter TC1 or TC2)               * v1.0 *
+// Millis Functions for SAMD11 (using timer/counter TC1 or TC2)               * v1.1 *
 // ===================================================================================
 //
 // Functions available:
@@ -26,6 +26,7 @@ extern "C" {
 
 // MIL parameters
 #define MIL_TIMER     2           // timer/counter to be used (1: TC1, 2: TC2)
+#define MIL_GCLK      5           // generic clock generator for 1MHz
 
 #if SYS_USE_VECTORS == 0
   #error Interrupt vector table must be enabled (SYS_USE_VECTORS in system.h)!

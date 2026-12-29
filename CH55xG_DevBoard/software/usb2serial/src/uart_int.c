@@ -1,5 +1,5 @@
 // ===================================================================================
-// UART with RX Interrupt and Ring Buffer for CH551, CH552 and CH554          * v1.0 *
+// UART with RX Interrupt and Ring Buffer for CH551, CH552 and CH554          * v1.1 *
 // ===================================================================================
 // 2026 by Stefan Wagner:   https://github.com/wagiminator
 
@@ -12,6 +12,7 @@
 __xdata uint8_t UART_buffer[UART_BUF_SIZE]; // RX ring buffer
 volatile __idata uint8_t UART_rptr = 0;     // RX buffer read pointer
 volatile __idata uint8_t UART_wptr = 0;     // RX buffer write pointer
+volatile __bit UART_readyFlag = 1;          // ready to write flag
 
 // Init UART
 void UART_init(void) {
@@ -27,7 +28,6 @@ void UART_init(void) {
   T2MOD |= bTMR_CLK | bT1_CLK;              // TIMER1 fast clock selection
   TH1    = UART_BAUD_SET;                   // TIMER1 configure for BAUD rate
   TR1    = 1;                               // TIMER1 start
-  TI     = 1;                               // UART0 set transmit complete flag
   ES     = 1;                               // UART0 enable interrupt
 #elif UART_PORT == 1
   #if UART_ALTER == 1
@@ -35,7 +35,6 @@ void UART_init(void) {
   #endif
   SCON1  = 0x30;                            // UART1 8 bits, fast mode (U1SMOD), RX enable (U1REN)
   SBAUD1 = UART_BAUD_SET;                   // UART1 set BAUD rate
-  U1TI   = 1;                               // UART1 set transmit complete flag
   IE_UART1 = 1;                             // UART1 enable interrupt
 #else
   #error Wrong UART_PORT
@@ -54,18 +53,16 @@ char UART_read(void) {
 
 // Write byte
 void UART_write(char c) {
+  while(!UART_ready());
+  UART_readyFlag = 0;
 #if UART_PORT == 0
-  while(!TI);
-  TI = 0;
   SBUF = c;
 #else
-  while(!U1TI);
-  U1TI = 0;
   SBUF1 = c;
 #endif
 }
 
-// Interrupt service routine (only RX, TX flag is polled)
+// Interrupt service routine
 #if UART_PORT == 0
 void UART_interrupt(void) __interrupt(INT_NO_UART0) {
   if(RI) {
@@ -75,6 +72,10 @@ void UART_interrupt(void) __interrupt(INT_NO_UART0) {
       UART_buffer[UART_wptr] = SBUF;
       UART_wptr = next;
     }
+  }
+  if(TI) {                                  // TX complete?
+    TI = 0;                                 // must be cleared, otherwise the ISR
+    UART_readyFlag = 1;                     // would be called over and over again
   }
 }
 #else
@@ -86,6 +87,10 @@ void UART_interrupt(void) __interrupt(INT_NO_UART1) {
       UART_buffer[UART_wptr] = SBUF1;
       UART_wptr = next;
     }
+  }
+  if(U1TI) {                                // TX complete?
+    U1TI = 0;                               // must be cleared, otherwise the ISR
+    UART_readyFlag = 1;                     // would be called over and over again
   }
 }
 #endif

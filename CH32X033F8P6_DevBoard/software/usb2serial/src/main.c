@@ -75,7 +75,7 @@ int main(void) {
     PIN_write(PIN_DTR, !CDC_getDTR());
 
     // Handle line coding - BAUD rate
-    if(CDC_getBAUD() != baudrate) {
+    if(CDC_getBAUD() && (CDC_getBAUD() != baudrate)) {
       baudrate = CDC_getBAUD();
       UART2_setBAUD(baudrate);
     }

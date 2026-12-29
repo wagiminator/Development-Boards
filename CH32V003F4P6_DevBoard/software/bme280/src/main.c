@@ -46,7 +46,11 @@ int main(void) {
     int32_t  temp  = BME_getTemp();
     uint32_t press = BME_getPressure();
     uint32_t humid = BME_getHumidity();
-    DEBUG_printf("Temperature: %d.%02d DegC\n", temp / 100, temp % 100);
+    char     sign  = ' ';
+    if(temp < 0) {                  // negative temperature?
+      sign = '-'; temp = -temp;
+    }
+    DEBUG_printf("Temperature:%c%d.%02d DegC\n", sign, temp / 100, temp % 100);
     DEBUG_printf("Pressure:    %d.%02d hPa\n", press / 100, press % 100);
     DEBUG_printf("Humidity:    %d.%02d %%RH\n", humid / 100, humid % 100);
     DLY_ms(1000);

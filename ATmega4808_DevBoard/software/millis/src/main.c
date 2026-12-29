@@ -42,7 +42,7 @@ int main(void) {
 
   // Loop
   while(1) {
-    while(MIL_read() < next);       // wait for next event
+    while((int32_t)(MIL_read() - next) < 0); // wait for next event
     PIN_toggle(PIN_LED);            // toggle LED
     next += 100;                    // next event in 100ms
   }

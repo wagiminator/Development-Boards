@@ -1,5 +1,5 @@
 // ===================================================================================
-// USB Host Functions for CH554                                              * v1.1 *
+// USB Host Functions for CH554                                              * v1.2 *
 // ===================================================================================
 
 #include <stdio.h>
@@ -21,7 +21,7 @@ __code uint8_t  SetupSetUsbInterface[] = { USB_REQ_RECIP_INTERF, USB_SET_INTERFA
 __code uint8_t  SetupClrEndpStall[] = { USB_REQ_TYP_OUT | USB_REQ_RECIP_ENDP, USB_CLEAR_FEATURE, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 __code uint8_t  SetupGetHubDescr[] = { HUB_GET_HUB_DESCRIPTOR, HUB_GET_DESCRIPTOR, 0x00, USB_DESCR_TYP_HUB, 0x00, 0x00, sizeof( USB_HUB_DESCR ), 0x00 };
 __code uint8_t  SetupSetHIDIdle[]= { 0x21,HID_SET_IDLE,0x00,0x00,0x00,0x00,0x00,0x00 };
-__code uint8_t  SetupGetHIDDevReport[] = { 0x81, USB_GET_DESCRIPTOR, 0x00, USB_DESCR_TYP_REPORT, 0x00, 0x00, 0xFF, 0x00 };
+__code uint8_t  SetupGetHIDDevReport[] = { 0x81, USB_GET_DESCRIPTOR, 0x00, USB_DESCR_TYP_REPORT, 0x00, 0x00, COM_BUF_SIZE, 0x00 };
 __code uint8_t  XPrinterReport[] = { 0xA1, 0, 0x00, 0, 0x00, 0x00, 0xF1, 0x03 };
 __code uint8_t  GetProtocol[] = { 0xc0,0x33,0x00,0x00,0x00,0x00,0x02,0x00 };
 __code uint8_t  TouchAOAMode[] = { 0x40,0x35,0x00,0x00,0x00,0x00,0x00,0x00 };
@@ -428,12 +428,14 @@ uint8_t CtrlGetConfigDescr(void) {
   CopySetupReqPkg(SetupGetCfgDescr);
   s = HostCtrlTransfer(Com_Buffer, (uint8_t *)&len);  // execute control transfer
   if(s != ERR_SUCCESS) return(s);
-  len = (uint8_t)(((PXUSB_CFG_DESCR)Com_Buffer)->wTotalLength);
+  if(((PXUSB_CFG_DESCR)Com_Buffer)->wTotalLength > COM_BUF_SIZE) len = COM_BUF_SIZE;  // limit to buffer size
+  else len = (uint8_t)(((PXUSB_CFG_DESCR)Com_Buffer)->wTotalLength);
   CopySetupReqPkg(SetupGetCfgDescr);
   if(HubLowSpeed) pSetupReq -> wLengthH = len;        // total length of configuration descriptor 
   else            pSetupReq -> wLengthL = len;
   s = HostCtrlTransfer(Com_Buffer, (uint8_t *)&len);  // execute control transfer
   if(s != ERR_SUCCESS) return(s);
+  ((PXUSB_CFG_DESCR)Com_Buffer)->wTotalLength = len;  // number of bytes in the buffer
   #ifdef DISK_BASE_BUF_LEN
   if(len>64) len = 64;
   for(s=0; s!=len; s++) TxBuffer[s]=Com_Buffer[s];    // when using U-disk, it needs to be copied to TxBuffer
@@ -501,8 +503,7 @@ uint8_t CtrlGetHIDDeviceReport(uint8_t infc) {
   CopySetupReqPkg(SetupSetHIDIdle);
   if(HubLowSpeed) TxBuffer[5] = infc;
   else            TxBuffer[4] = infc;
-  s = HostCtrlTransfer(Com_Buffer, (uint8_t *)&len);  // execute control transfer
-  if(s != ERR_SUCCESS) return(s);
+  HostCtrlTransfer(Com_Buffer, (uint8_t *)&len);      // SET_IDLE is optional, ignore STALL
   CopySetupReqPkg(SetupGetHIDDevReport);
   if(HubLowSpeed) TxBuffer[5] = infc;
   else            TxBuffer[4] = infc;

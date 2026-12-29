@@ -111,8 +111,7 @@ void calculate(void) {
                         + getpixel(x-1, y+1) \
                         + getpixel(x  , y+1) \
                         + getpixel(x+1, y+1);
-      if((getpixel(x,y) == 1) && (neighbors >= 2) && (neighbors <= 3)) setpixel(x,y);
-      if((getpixel(x,y) == 0) && (neighbors == 3)) setpixel(x,y);
+      if((neighbors | getpixel(x, y)) == 3) setpixel(x, y); // alive: 2 or 3, dead: 3
     }
   }
 }

@@ -1,5 +1,5 @@
 // ===================================================================================
-// Basic FLASH Functions for CH32V003                                         * v1.2 *
+// Basic FLASH Functions for CH32V003                                         * v1.3 *
 // ===================================================================================
 // 2023 by Stefan Wagner:   https://github.com/wagiminator
 
@@ -7,8 +7,6 @@
 
 #define FLASH_OB_MASK       0b11100010
 #define FLASH_busy()        (FLASH->STATR & FLASH_STATR_BSY)
-#define FLASH_error()       (FLASH->STATR & FLASH_STATR_WRPRTERR)
-#define FLASH_eop()         (FLASH->STATR & FLASH_STATR_EOP)
 
 // Erase FLASH page (64 bytes)
 void FLASH_PAGE_erase(uint8_t page) {

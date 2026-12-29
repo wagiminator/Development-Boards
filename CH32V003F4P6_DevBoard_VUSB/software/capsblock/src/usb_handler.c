@@ -1,5 +1,5 @@
 // ===================================================================================
-// Software USB Handler for CH32V003                                          * v1.0 *
+// Software USB Handler for CH32V003                                          * v1.1 *
 // ===================================================================================
 //
 // This file contains a copy of rv003usb.c (https://github.com/cnlohr/rv003usb),
@@ -10,6 +10,9 @@
 #define INSTANCE_DESCRIPTORS 1
 
 #include "usb_handler.h"
+
+// Some parameters of the callback functions are not used
+#pragma GCC diagnostic ignored "-Wunused-parameter"
 
 #define ENDPOINT0_SIZE 8 //Fixed for USB 1.1, Low Speed.
 
@@ -108,7 +111,7 @@ void usb_pid_handle_data(uint32_t this_token, uint8_t * data, uint32_t which_dat
   e->toggle_out = !e->toggle_out;
 
   #if RV003USB_HANDLE_USER_DATA
-  if(epno || (!ist->setup_request && length > 3)) {
+  if(epno || (!ist->setup_request && length > 0)) {   // fix from rv003usb upstream (eeba5cf)
     usb_handle_user_data( e, epno, data_in, length, ist );
     #if RV003USB_USER_DATA_HANDLES_TOKEN
     return;
@@ -172,7 +175,7 @@ void usb_pid_handle_data(uint32_t this_token, uint8_t * data, uint32_t which_dat
     if(reqShl == (0x0680>>1)) {       // GET_DESCRIPTOR = 6 (msb)
       int i;
       const struct descriptor_list_struct * dl;
-      for(i = 0; i < DESCRIPTOR_LIST_ENTRIES; i++) {
+      for(i = 0; i < (int)DESCRIPTOR_LIST_ENTRIES; i++) {
         dl = &descriptor_list[i];
         if(dl->lIndexValue == wvi) {
           e->opaque = (uint8_t*)dl->addr;

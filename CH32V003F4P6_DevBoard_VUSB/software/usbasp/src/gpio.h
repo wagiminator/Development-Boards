@@ -361,7 +361,7 @@ enum{PIN_EVT_OFF, PIN_EVT_RISING, PIN_EVT_FALLING, PIN_EVT_BOTH};
 // ===================================================================================
 // ADC Functions
 // ===================================================================================
-#define ADC_enable()        ADC1->CTLR2  |=  ADC_ADON
+#define ADC_enable()        { if(!(ADC1->CTLR2 & ADC_ADON)) ADC1->CTLR2 |= ADC_ADON; }
 #define ADC_disable()       ADC1->CTLR2  &= ~ADC_ADON
 #define ADC_fast()          ADC1->SAMPTR2 = 0b00000000000000000000000000000000
 #define ADC_slow()          ADC1->SAMPTR2 = 0b00111111111111111111111111111111
@@ -411,6 +411,7 @@ static inline void ADC_init(void) {
 }
 
 static inline uint16_t ADC_read(void) {
+  ADC1->STATR  = ~ADC_EOC;                      // clear stale end-of-conversion flag
   ADC1->CTLR2 |= ADC_SWSTART;                   // start conversion
   while(!(ADC1->STATR & ADC_EOC));              // wait until finished
   return ADC1->RDATAR;                          // return result

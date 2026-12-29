@@ -40,13 +40,14 @@
 // ===================================================================================
 int main(void) {
   // Setup
+  PIN_input_AN(PA0);        // set pin as analog input
   ADC_init();               // init ADC
   DEBUG_init();             // init debug with default BAUD rate (115200)
   PIN_output(PIN_LED);      // set LED pin as output
   
   // Loop
   while(1) {
-    DLY_ms(500);           // wait a second
+    DLY_ms(500);           // wait half a second
     PIN_toggle(PIN_LED);   // toggle LED
     ADC_input(PA0);
     DEBUG_print("ADC-value PA0:    "); DEBUG_printD(ADC_read()); DEBUG_newline();

@@ -23,7 +23,6 @@ TARGET    = cdc_neo
 INCLUDE   = include
 SOURCE    = src
 BIN       = bin
-TOOLS     = tools
 
 # Microcontroller Settings
 FREQ_SYS  = 16000000

@@ -47,7 +47,7 @@
 int main(void) {
   // Setup pins
   PIN_input_PU(PIN_KEY);              // button pin as input with pullup
-  PIN_output(PIN_LED);                // LED pin as input
+  PIN_output(PIN_LED);                // LED pin as output
   PIN_high(PIN_LED);                  // turn off LED
 
   // Setup USB keyboard

@@ -1,5 +1,5 @@
 // ===================================================================================
-// Data Flash ("EEPROM") Functions for CH551, CH552 and CH554                 * v1.0 *
+// Data Flash ("EEPROM") Functions for CH551, CH552 and CH554                 * v1.1 *
 // ===================================================================================
 //
 // 2022 by Stefan Wagner:   https://github.com/wagiminator
@@ -9,6 +9,8 @@
 // Write single byte to data flash
 void EEPROM_write(uint8_t addr, uint8_t value) {
   if(addr < 128) {                      // max addr
+    uint8_t ea  = EA;
+    EA          = 0;                    // disable interrupts (safe mode has a time limit)
     SAFE_MOD    = 0x55;
     SAFE_MOD    = 0xAA;                 // enter safe mode
     GLOBAL_CFG |= bDATA_WE;             // enable data flash write
@@ -22,6 +24,7 @@ void EEPROM_write(uint8_t addr, uint8_t value) {
     SAFE_MOD    = 0xAA;                 // enter safe mode
     GLOBAL_CFG &= ~bDATA_WE;            // disable data flash write
     SAFE_MOD    = 0;                    // exit safe mode
+    EA          = ea;                   // restore interrupts
   }
 }
 

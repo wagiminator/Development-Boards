@@ -1,5 +1,5 @@
 // ===================================================================================
-// UART1 with DMA RX Buffer for PY32F0xx                                      * v1.0 *
+// UART1 with DMA RX Buffer for PY32F0xx                                      * v1.2 *
 // ===================================================================================
 // 2023 by Stefan Wagner:   https://github.com/wagiminator
 
@@ -7,8 +7,8 @@
 
 // Circular RX buffer
 char UART_RX_buffer[UART_RX_BUF_SIZE];
-uint8_t UART_RX_tptr = 0;
-#define UART_RX_hptr (UART_RX_BUF_SIZE - UART_DMA_CHAN->CNDTR)
+uint16_t UART_RX_tptr = 0;
+#define UART_RX_hptr ((UART_RX_BUF_SIZE - UART_DMA_CHAN->CNDTR) % UART_RX_BUF_SIZE)
 
 // Init UART
 void UART_init(void) {
@@ -19,7 +19,6 @@ void UART_init(void) {
     GPIOA->MODER    = (GPIOA->MODER  & ~( ((uint32_t)0b11<<(2<<1)) | ((uint32_t)0b11<<(3<<1)) ))
                                      |  ( ((uint32_t)0b10<<(2<<1)) | ((uint32_t)0b10<<(3<<1)) );
     GPIOA->OTYPER  &=                  ~  ((uint32_t)0b1 <<(2<<0));
-    GPIOA->OSPEEDR |=                     ((uint32_t)0b11<<(2<<1));
     GPIOA->PUPDR    = (GPIOA->PUPDR  & ~(                            ((uint32_t)0b11<<(3<<1)) ))
                                      |  (                            ((uint32_t)0b01<<(3<<1)) );
     GPIOA->AFR[0]   = (GPIOA->AFR[0] & ~( ((uint32_t)0xf <<(2<<2)) | ((uint32_t)0xf <<(3<<2)) ))
@@ -30,7 +29,6 @@ void UART_init(void) {
     GPIOA->MODER    = (GPIOA->MODER  & ~( ((uint32_t)0b11<<(7<<1)) | ((uint32_t)0b11<<(8<<1)) ))
                                      |  ( ((uint32_t)0b10<<(7<<1)) | ((uint32_t)0b10<<(8<<1)) );
     GPIOA->OTYPER  &=                  ~  ((uint32_t)0b1 <<(7<<0));
-    GPIOA->OSPEEDR |=                     ((uint32_t)0b11<<(7<<1));
     GPIOA->PUPDR    = (GPIOA->PUPDR  & ~(                            ((uint32_t)0b11<<(8<<1)) ))
                                      |  (                            ((uint32_t)0b01<<(8<<1)) );
     GPIOA->AFR[0]   = (GPIOA->AFR[0] & ~( ((uint32_t)0xf <<(7<<2))                            ))
@@ -43,7 +41,6 @@ void UART_init(void) {
     GPIOA->MODER    = (GPIOA->MODER  & ~( ((uint32_t)0b11<<(9<<1)) | ((uint32_t)0b11<<(10<<1)) ))
                                      |  ( ((uint32_t)0b10<<(9<<1)) | ((uint32_t)0b10<<(10<<1)) );
     GPIOA->OTYPER  &=                  ~  ((uint32_t)0b1 <<(9<<0));
-    GPIOA->OSPEEDR |=                     ((uint32_t)0b11<<(9<<1));
     GPIOA->PUPDR    = (GPIOA->PUPDR  & ~(                            ((uint32_t)0b11<<(10<<1)) ))
                                      |  (                            ((uint32_t)0b01<<(10<<1)) );
     GPIOA->AFR[1]   = (GPIOA->AFR[1] & ~( ((uint32_t)0xf <<(1<<2)) | ((uint32_t)0xf <<( 2<<2)) ))
@@ -54,7 +51,6 @@ void UART_init(void) {
     GPIOA->MODER    = (GPIOA->MODER  & ~( ((uint32_t)0b11<<(14<<1)) | ((uint32_t)0b11<<(13<<1)) ))
                                      |  ( ((uint32_t)0b10<<(14<<1)) | ((uint32_t)0b10<<(13<<1)) );
     GPIOA->OTYPER  &=                  ~  ((uint32_t)0b1 <<(14<<0));
-    GPIOA->OSPEEDR |=                     ((uint32_t)0b11<<(14<<1));
     GPIOA->PUPDR    = (GPIOA->PUPDR  & ~(                             ((uint32_t)0b11<<(13<<1)) ))
                                      |  (                             ((uint32_t)0b01<<(13<<1)) );
     GPIOA->AFR[1]   = (GPIOA->AFR[1] & ~( ((uint32_t)0xf <<( 6<<2)) | ((uint32_t)0xf <<( 5<<2)) ))
@@ -65,7 +61,6 @@ void UART_init(void) {
     GPIOA->MODER    = (GPIOA->MODER  & ~( ((uint32_t)0b11<<(14<<1)) | ((uint32_t)0b11<<(15<<1)) ))
                                      |  ( ((uint32_t)0b10<<(14<<1)) | ((uint32_t)0b10<<(15<<1)) );
     GPIOA->OTYPER  &=                  ~  ((uint32_t)0b1 <<(14<<0));
-    GPIOA->OSPEEDR |=                     ((uint32_t)0b11<<(14<<1));
     GPIOA->PUPDR    = (GPIOA->PUPDR  & ~(                             ((uint32_t)0b11<<(15<<1)) ))
                                      |  (                             ((uint32_t)0b01<<(15<<1)) );
     GPIOA->AFR[1]   = (GPIOA->AFR[1] & ~( ((uint32_t)0xf <<( 6<<2)) | ((uint32_t)0xf <<( 7<<2)) ))
@@ -76,7 +71,6 @@ void UART_init(void) {
     GPIOB->MODER    = (GPIOB->MODER & ~( ((uint32_t)0b11<<(6<<1)) | ((uint32_t)0b11<<(7<<1)) ))
                                     |  ( ((uint32_t)0b10<<(6<<1)) | ((uint32_t)0b10<<(7<<1)) );
     GPIOB->OTYPER  &=                 ~  ((uint32_t)0b1 <<(6<<0));
-    GPIOB->OSPEEDR |=                    ((uint32_t)0b11<<(6<<1));
     GPIOB->PUPDR    = (GPIOB->PUPDR & ~(                            ((uint32_t)0b11<<(7<<1)) ))
                                     |  (                            ((uint32_t)0b01<<(7<<1)) );
     GPIOB->AFR[0]  &=                 ~( ((uint32_t)0xf <<(6<<2)) | ((uint32_t)0xf <<(7<<2)) );
@@ -86,7 +80,6 @@ void UART_init(void) {
     GPIOF->MODER    = (GPIOF->MODER  & ~( ((uint32_t)0b11<<(1<<1)) | ((uint32_t)0b11<<(0<<1)) ))
                                      |  ( ((uint32_t)0b10<<(1<<1)) | ((uint32_t)0b10<<(0<<1)) );
     GPIOF->OTYPER  &=                  ~  ((uint32_t)0b1 <<(1<<0));
-    GPIOF->OSPEEDR |=                     ((uint32_t)0b11<<(1<<1));
     GPIOF->PUPDR    = (GPIOF->PUPDR  & ~(                            ((uint32_t)0b11<<(0<<1)) ))
                                      |  (                            ((uint32_t)0b01<<(0<<1)) );
     GPIOF->AFR[0]   = (GPIOF->AFR[0] & ~( ((uint32_t)0xf <<(1<<2)) | ((uint32_t)0xf <<(0<<2)) ))
@@ -104,7 +97,8 @@ void UART_init(void) {
   // Setup DMA
   RCC->AHBENR   |= RCC_AHBENR_DMAEN;                  // enable DMA module clock
   RCC->APBENR2  |= RCC_APBENR2_SYSCFGEN;              // enable SYSCFG module clock
-  SYSCFG->CFGR3 |= 0b00110 << UART_DMA_POS;           // set USART1 RX as trigger
+  SYSCFG->CFGR3  = (SYSCFG->CFGR3 & ~((uint32_t)0x1f << UART_DMA_POS))
+                 | ((uint32_t)0b00110 << UART_DMA_POS); // set USART1 RX as trigger
   UART_DMA_CHAN->CNDTR = (uint16_t)UART_RX_BUF_SIZE;  // ring buffer size
   UART_DMA_CHAN->CMAR  = (uint32_t)UART_RX_buffer;    // memory address
   UART_DMA_CHAN->CPAR  = (uint32_t)&USART1->DR;       // peripheral address
@@ -131,4 +125,18 @@ char UART_read(void) {
 void UART_write(const char c) {
   while(!UART_ready());
   USART1->DR = c;
+}
+
+// ===================================================================================
+// Buffer Functions
+// ===================================================================================
+
+// Send buffer (*buf) with length (len) via UART
+void UART_writeBuffer(const uint8_t* buf, uint16_t len) {
+  while(len--) UART_write(*buf++);
+}
+
+// Receive buffer (*buf) with length (len) via UART
+void UART_readBuffer(uint8_t* buf, uint16_t len) {
+  while(len--) *buf++ = UART_read();
 }

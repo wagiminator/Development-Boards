@@ -1,5 +1,5 @@
 // ===================================================================================
-// USB Host Functions for CH554                                              * v1.1 *
+// USB Host Functions for CH554                                              * v1.2 *
 // ===================================================================================
 //
 // USB host stack for the CH554 based on the examples of WCH (USBHostHUB_KM.C, V2.0),

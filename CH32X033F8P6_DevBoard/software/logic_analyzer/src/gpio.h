@@ -561,7 +561,7 @@ enum{PIN_EVT_OFF, PIN_EVT_RISING, PIN_EVT_FALLING, PIN_EVT_BOTH};
 // ===================================================================================
 // Analog-to-Digital Converter (ADC) Functions
 // ===================================================================================
-#define ADC_enable()        ADC1->CTLR2  |=  ADC_ADON
+#define ADC_enable()        { if(!(ADC1->CTLR2 & ADC_ADON)) ADC1->CTLR2 |= ADC_ADON; }
 #define ADC_disable()       ADC1->CTLR2  &= ~ADC_ADON
 
 // ADC clock divider code for CTLR3 (CLK_DIV[8:0]) for a target ADC clock frequency f
@@ -600,6 +600,7 @@ static inline void ADC_init(void) {
 }
 
 static inline uint16_t ADC_read(void) {
+  ADC1->STATR  = ~ADC_EOC;                      // clear stale end-of-conversion flag
   ADC1->CTLR2 |= ADC_SWSTART;                   // start conversion
   while(!(ADC1->STATR & ADC_EOC));              // wait until finished
   return ADC1->RDATAR;                          // return result

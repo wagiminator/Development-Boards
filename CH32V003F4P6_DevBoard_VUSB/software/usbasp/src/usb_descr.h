@@ -165,7 +165,7 @@ struct descriptor_list_struct {
   uint8_t		    length;
 };
 
-const static struct descriptor_list_struct descriptor_list[] = {
+static const struct descriptor_list_struct descriptor_list[] = {
   {0x00000100, (const uint8_t *)&DevDescr, sizeof(DevDescr)},
   {0x00000200, (const uint8_t *)&CfgDescr, sizeof(CfgDescr)},
   {0x00000300, (const uint8_t *)&string0, 4},

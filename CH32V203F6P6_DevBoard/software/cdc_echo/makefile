@@ -25,7 +25,7 @@
 # ===================================================================================
 
 # Files and Folders
-TARGET   = firmware
+TARGET   = cdc_echo
 INCLUDE  = include
 SOURCE   = src
 BIN      = bin

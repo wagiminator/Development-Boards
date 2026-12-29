@@ -11,6 +11,9 @@
 
 #include "usb_handler.h"
 
+// Some parameters of the callback functions are not used
+#pragma GCC diagnostic ignored "-Wunused-parameter"
+
 #define ENDPOINT0_SIZE 8 //Fixed for USB 1.1, Low Speed.
 
 struct rv003usb_internal rv003usb_internal_data;
@@ -172,7 +175,7 @@ void usb_pid_handle_data(uint32_t this_token, uint8_t * data, uint32_t which_dat
     if(reqShl == (0x0680>>1)) {       // GET_DESCRIPTOR = 6 (msb)
       int i;
       const struct descriptor_list_struct * dl;
-      for(i = 0; i < DESCRIPTOR_LIST_ENTRIES; i++) {
+      for(i = 0; i < (int)DESCRIPTOR_LIST_ENTRIES; i++) {
         dl = &descriptor_list[i];
         if(dl->lIndexValue == wvi) {
           e->opaque = (uint8_t*)dl->addr;

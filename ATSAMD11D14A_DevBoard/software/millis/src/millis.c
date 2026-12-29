@@ -1,5 +1,5 @@
 // ===================================================================================
-// Millis Functions for SAMD11 (using timer/counter TC1 or TC2)               * v1.0 *
+// Millis Functions for SAMD11 (using timer/counter TC1 or TC2)               * v1.1 *
 // ===================================================================================
 // 2026 by Stefan Wagner:   https://github.com/wagiminator
 
@@ -17,6 +17,15 @@
   #define MIL_IRQHandler  TC2_IRQHandler
 #endif
 
+// Clock source of the 1MHz generic clock generator (same source as system clock)
+#ifdef CLK_PRESC
+  #define MIL_GCLK_SRC    GCLK_SOURCE_OSC8M
+  #define MIL_GCLK_DIV    (F_CPU / 1000000)
+#else
+  #define MIL_GCLK_SRC    GCLK_SOURCE_DFLL48M
+  #define MIL_GCLK_DIV    48
+#endif
+
 #define MIL_sync()        while(MIL_TC->COUNT16.STATUS.reg & TC_STATUS_SYNCBUSY)
 
 volatile uint32_t MIL_millis = 0;   // millis counter
@@ -24,13 +33,13 @@ volatile uint32_t MIL_millis = 0;   // millis counter
 // Init millis counter
 void MIL_init(void) {
   PM->APBCMASK.reg |= MIL_APBMASK;              // enable TC module clock
-  GCLK_setCH(TC1_GCLK_ID, GCLK_SYS);            // GCLK0 -> TC1/TC2
+  GCLK_setGEN(MIL_GCLK, MIL_GCLK_SRC, MIL_GCLK_DIV);      // GCLK5: 1MHz
+  GCLK_setCH(TC1_GCLK_ID, MIL_GCLK);            // GCLK5 -> TC1/TC2
   MIL_TC->COUNT16.CTRLA.reg = TC_CTRLA_SWRST;   // reset timer
   while(MIL_TC->COUNT16.CTRLA.reg & TC_CTRLA_SWRST);
   MIL_TC->COUNT16.CTRLA.reg = TC_CTRLA_MODE_COUNT16       // 16-bit counter
-                            | TC_CTRLA_WAVEGEN_MFRQ       // TOP = CC0
-                            | TC_CTRLA_PRESCALER_DIV8;    // F_CPU / 8
-  MIL_TC->COUNT16.CC[0].reg = F_CPU / 8 / 1000 - 1;       // 1ms period
+                            | TC_CTRLA_WAVEGEN_MFRQ;      // TOP = CC0
+  MIL_TC->COUNT16.CC[0].reg = 1000 - 1;                   // 1ms period
   MIL_sync();
   MIL_millis = 0;                               // start at zero
   MIL_TC->COUNT16.INTENSET.reg = TC_INTENSET_OVF;         // enable overflow interrupt

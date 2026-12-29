@@ -36,7 +36,7 @@ int main(void) {
   // Setup
   DEBUG_init();                                   // init serial debug
   I2C_init();                                     // init I2C
-  EEPROM_update(0, 0x55);                         // write value to address 0
+  EE_update(0, 0x55);                             // write value to address 0
   
   // Loop
   while(1) {
@@ -46,7 +46,7 @@ int main(void) {
     for(j=16; j; j--) {
       DEBUG_printH(addr); DEBUG_print(": ");
       for(i=16; i; i--) {
-        DEBUG_printB(EEPROM_read(addr++)); DEBUG_write(' ');
+        DEBUG_printB(EE_read(addr++)); DEBUG_write(' ');
       }
       DEBUG_println("");
     }

@@ -32,15 +32,38 @@ extern "C" {
 #define EP1_SIZE        8
 #define EP2_SIZE        8
 
-#define EP0_BUF_SIZE    EP_BUF_SIZE(EP0_SIZE)
-#define EP1_BUF_SIZE    EP_BUF_SIZE(EP1_SIZE)
-#define EP2_BUF_SIZE    EP_BUF_SIZE(EP2_SIZE)
-#define EP_BUF_SIZE(x)  (x+2<64 ? x+2 : 64)
+#define EP0_BUF_SIZE    64
+#define EP1_BUF_SIZE    64
+#define EP2_BUF_SIZE    64
+// (64 bytes per direction, if OUT and IN are used: OUT at offset 0, IN at offset 64)
 
 // Endpoint buffers
 extern uint8_t __attribute__((aligned(4))) EP0_buffer[];
 extern uint8_t __attribute__((aligned(4))) EP1_buffer[];
 extern uint8_t __attribute__((aligned(4))) EP2_buffer[];
+
+// ===================================================================================
+// Custom External USB Handler Functions and Defines
+// ===================================================================================
+// External USB handler functions
+void HID_EP_init(void);
+uint8_t HID_control(void);
+void HID_EP0_OUT(void);
+void HID_EP1_IN(void);
+#ifdef EP2_SIZE
+void HID_EP2_OUT(void);
+#endif
+
+// Custom USB handler functions
+#define USB_INIT_endpoints        HID_EP_init   // custom USB EP init handler
+#define USB_CLASS_SETUP_handler   HID_control   // handle HID class requests
+#define USB_CLASS_OUT_handler     HID_EP0_OUT   // handle HID class out (SET_REPORT)
+
+// Endpoint callback functions
+#define EP1_IN_callback           HID_EP1_IN
+#ifdef EP2_SIZE
+#define EP2_OUT_callback          HID_EP2_OUT
+#endif
 
 // ===================================================================================
 // Device and Configuration Descriptors
@@ -55,6 +78,7 @@ typedef struct __attribute__((packed)) {
 
 extern const USB_DEV_DESCR DevDescr;
 extern const USB_CFG_DESCR_HID CfgDescr;
+#define USB_HID_DESCR_PTR ((const uint8_t*)&CfgDescr.hid0)
 
 // ===================================================================================
 // HID Report Descriptors

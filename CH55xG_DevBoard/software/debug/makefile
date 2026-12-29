@@ -23,7 +23,6 @@ TARGET    = debug
 INCLUDE   = include
 SOURCE    = src
 BIN       = bin
-TOOLS     = tools
 
 # Microcontroller Settings
 FREQ_SYS  = 24000000

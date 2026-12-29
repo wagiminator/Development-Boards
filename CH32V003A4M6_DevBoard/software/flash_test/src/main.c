@@ -43,7 +43,7 @@ int main(void) {
 
   // Perform some option bytes manipulations
   FLASH_OB_erase();                           // erase prior to rewrite
-  FLASH_OB_RESET2GPIO();                      // make reset pin anormal GPIO pin
+  FLASH_OB_RESET2GPIO();                      // make reset pin a normal GPIO pin
   FLASH_OB_DATA_write(0xCAFE);                // write value to user data
 
   // Write data to end of code flash area

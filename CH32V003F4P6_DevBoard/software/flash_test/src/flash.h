@@ -1,5 +1,5 @@
 // ===================================================================================
-// Basic FLASH Functions for CH32V003                                         * v1.2 *
+// Basic FLASH Functions for CH32V003                                         * v1.3 *
 // ===================================================================================
 //
 // Functions available:
@@ -7,6 +7,7 @@
 // FLASH_lock()             Lock FLASH (set write protection)
 // FLASH_unlock()           Unlock FLASH (remove write protection)
 // FLASH_locked()           Check if FLASH is locked (write protected)
+// FLASH_error()            Check if an error occurred (write protection)
 //
 // FLASH_read(a)            Read 16-bit data from FLASH address (a)
 // FLASH_write(a, d)        Write 16-bit data (d) to FLASH address (a)
@@ -37,10 +38,10 @@
 // ----------------------------------------
 // FLASH_OB_IWDGSW          IWDG is enabled by software (default)
 // FLASH_OB_STBYRST         Enable low-power mngmt rst for standby (default)
-// FLASH_OB_RST_128US       Reset pin I/O enable  (PD7), ignore delay time 128us
-// FLASH_OB_RST_1MS         Reset pin I/O enable  (PD7), ignore delay time   1ms
-// FLASH_OB_RST_12MS        Reset pin I/O enable  (PD7), ignore delay time  12ms
-// FLASH_OB_RST_OFF         Reset pin I/O disable (PD7), (default)
+// FLASH_OB_RST_128US       PD7 is RESET pin, ignore pin state for 128us after startup
+// FLASH_OB_RST_1MS         PD7 is RESET pin, ignore pin state for   1ms after startup
+// FLASH_OB_RST_12MS        PD7 is RESET pin, ignore pin state for  12ms after startup (default)
+// FLASH_OB_RST_OFF         PD7 is a normal I/O pin
 //
 // Notes:
 // ------
@@ -48,7 +49,9 @@
 //   functions FLASH_OB_erase(), FLASH_OB_DATA_write(d), FLASH_OB_USER_write(f),
 //   FLASH_OB_protect(), FLASH_OB_unprotect(), FLASH_OB_RESET2GPIO() and 
 //   FLASH_OB_DEFAULT().
-// - FLASH areas must be erased before being overwritten.
+// - FLASH areas must be erased before being overwritten. This also applies to the
+//   OPTION BYTES: use FLASH_OB_erase() before writing them. The new settings take
+//   effect after the next reset.
 // - The addresses (a) in FLASH_END_read(a) and FLASH_END_write(a, d) are counted
 //   from the end of the CODE FLASH area meaning these functions can be used to store
 //   user data without affecting the firmware code (if there's enough space left).
@@ -61,7 +64,7 @@
 extern "C" {
 #endif
 
-#include "ch32v003.h"
+#include "system.h"
 
 void FLASH_write(uint32_t addr, uint16_t data);
 void FLASH_PAGE_erase(uint8_t page);
@@ -85,6 +88,7 @@ void FLASH_OB_DATA_write(uint16_t data);
 #define FLASH_lock()            FLASH->CTLR |= FLASH_CTLR_LOCK
 #define FLASH_unlock()          {FLASH->KEYR = FLASH_KEY1; FLASH->KEYR = FLASH_KEY2;}
 #define FLASH_locked()          (FLASH->CTLR & FLASH_CTLR_LOCK)
+#define FLASH_error()           (FLASH->STATR & FLASH_STATR_WRPRTERR)
 #define FLASH_OB_lock()         FLASH->CTLR &= ~FLASH_CTLR_OPTWRE
 #define FLASH_OB_unlock()       {FLASH->OBKEYR = FLASH_KEY1; FLASH->OBKEYR = FLASH_KEY2;}
 #define FLASH_OB_locked()       (!(FLASH->CTLR & FLASH_CTLR_OPTWRE))
@@ -98,8 +102,8 @@ void FLASH_OB_DATA_write(uint16_t data);
 #define FLASH_OB_DATA_get()     ((uint16_t)((uint32_t)FLASH->OBR >> 10))
 #define FLASH_OB_USER_get()     ((uint8_t)(FLASH->OBR >> 2) & 0x1F)
 
-#define FLASH_OB_RESET2GPIO()   FLASH_OB_USER_write(FLASH_OB_IWDGSW | FLASH_OB_STBYRST | FLASH_OB_RST_1MS)
-#define FLASH_OB_DEFAULT()      FLASH_OB_USER_write(0x1F)
+#define FLASH_OB_RESET2GPIO()   FLASH_OB_USER_write(FLASH_OB_IWDGSW | FLASH_OB_STBYRST | FLASH_OB_RST_OFF)
+#define FLASH_OB_DEFAULT()      FLASH_OB_USER_write(FLASH_OB_IWDGSW | FLASH_OB_STBYRST | FLASH_OB_RST_12MS)
 
 #define FLASH_OB_IWDGSW         ((uint8_t)0b00000001)
 #define FLASH_OB_STOPRST        ((uint8_t)0b00000010)

@@ -41,7 +41,7 @@ int main(void) {
   // Setup
   CDC_init();                                     // init USB CDC
   I2C_init();                                     // init I2C
-  EEPROM_update(0, 0xaa);                         // write value to address 0
+  EE_update(0, 0xaa);                             // write value to address 0
   
   // Loop
   while(1) {
@@ -51,7 +51,7 @@ int main(void) {
     for(j=16; j; j--) {
       CDC_printH(addr); CDC_print(": ");
       for(i=16; i; i--) {
-        CDC_printB(EEPROM_read(addr++)); CDC_write(' ');
+        CDC_printB(EE_read(addr++)); CDC_write(' ');
       }
       CDC_println("");
     }

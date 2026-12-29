@@ -88,7 +88,7 @@ char sstyle(unsigned char code,
 unsigned char err;// Error message index
 const char* errmsg[] = {
   "OK",
-  "Devision by zero",
+  "Division by zero",
   "Overflow",
   "Subscript out of range",
   "Icode buffer full",
@@ -187,8 +187,8 @@ void c_gets() {
   lbuf[len] = 0; //終端を置く
 
   if (len > 0) { //もしバッファが空でなければ
-    while (c_isspace(lbuf[--len])); //末尾の空白を戻る
-    lbuf[++len] = 0; //終端を置く
+    while (len && c_isspace(lbuf[len - 1])) len--; //末尾の空白を取り除く
+    lbuf[len] = 0; //終端を置く
   }
 }
 
@@ -582,7 +582,7 @@ short getparam() {
 
 // Get value
 short ivalue() {
-  short value; //値
+  short value = 0; //値
 
   switch (*cip) { //中間コードで分岐
 
@@ -622,7 +622,7 @@ short ivalue() {
     value = getparam(); //括弧の値を取得
     if (err) //もしエラーが生じたら
       break; //ここで打ち切る
-    if (value >= SIZE_ARRY) { //もし添え字の上限を超えたら
+    if ((unsigned short)value >= SIZE_ARRY) { //もし添え字の上限を超えたら
       err = ERR_SOR; //エラー番号をセット
       break; //ここで打ち切る
     }
@@ -858,7 +858,7 @@ void iinput() {
       index = getparam(); //配列の添え字を取得
       if (err) //もしエラーが生じたら
         return; //終了
-      if (index >= SIZE_ARRY) { //もし添え字が上限を超えたら
+      if ((unsigned short)index >= SIZE_ARRY) { //もし添え字が上限を超えたら
         err = ERR_SOR; //エラー番号をセット
         return; //終了
       }
@@ -922,7 +922,7 @@ void iarray() {
   if (err) //もしエラーが生じたら
     return; //終了
 
-  if (index >= SIZE_ARRY) { //もし添え字が上限を超えたら
+  if ((unsigned short)index >= SIZE_ARRY) { //もし添え字が上限を超えたら
     err = ERR_SOR; //エラー番号をセット
     return; //終了
   }

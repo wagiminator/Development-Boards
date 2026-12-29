@@ -526,7 +526,7 @@ enum{PIN_EVT_OFF, PIN_EVT_RISING, PIN_EVT_FALLING, PIN_EVT_BOTH};
 // ADC offset correction (determined by ADC_calibrate(), one instance for all files)
 __attribute__((weak)) int16_t ADC_offset = 0;
 
-#define ADC_enable()        (ADC1->CTLR2 |=  ADC_ADON)
+#define ADC_enable()        { if(!(ADC1->CTLR2 & ADC_ADON)) ADC1->CTLR2 |= ADC_ADON; }
 #define ADC_disable()       (ADC1->CTLR2 &= ~ADC_ADON)
 
 #define ADC_fast()          (ADC1->SAMPTR1 = 0x00000000, ADC1->SAMPTR2 = 0x00000000)
@@ -543,6 +543,7 @@ __attribute__((weak)) int16_t ADC_offset = 0;
 
 // Sample and read raw ADC value of current input (without offset correction)
 static inline uint16_t ADC_readRaw(void) {
+  ADC1->STATR  = ~ADC_EOC;                      // clear stale end-of-conversion flag
   ADC1->CTLR2 |= ADC_SWSTART;                   // start conversion
   while(!(ADC1->STATR & ADC_EOC));              // wait until finished
   return ADC1->RDATAR;                          // return result (clears EOC)

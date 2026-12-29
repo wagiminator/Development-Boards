@@ -55,6 +55,7 @@ static uint8_t I2C_state;                         // transfer state flags
 #define I2C_ST_FIRST      0x02                    // START condition not yet sent
 #define I2C_ST_PENDING    0x04                    // data byte waiting to be sent
 #define I2C_ST_RELOAD     0x08                    // last byte was read with ACK
+#define I2C_ST_NACK       0x80                    // slave did not acknowledge
 
 // The I2C peripheral needs to know the number of bytes of a transfer in advance. In
 // order to support the simple byte-wise API, each byte is transferred as a single-
@@ -71,7 +72,7 @@ static uint8_t I2C_wait(uint32_t flag) {
     while(!(I2C1->ISR & I2C_ISR_STOPF));          // wait for automatic STOP
     I2C1->ICR = I2C_ICR_NACKCF | I2C_ICR_STOPCF;  // clear flags
     I2C1->ISR = I2C_ISR_TXE;                      // flush TX data register
-    I2C_state = 0;                                // close transfer
+    I2C_state = I2C_ST_NACK;                      // close transfer
     return 0;
   }
   return 1;
@@ -133,7 +134,12 @@ void I2C_stop(void) {
       I2C1->ICR  = I2C_ICR_STOPCF;                // clear STOP flag
     }
   }
-  I2C_state = 0;                                  // close transfer
+  I2C_state &= I2C_ST_NACK;                       // close transfer
+}
+
+// Check if the last address or data byte was not acknowledged
+uint8_t I2C_nack(void) {
+  return(I2C_state & I2C_ST_NACK);
 }
 
 // Init I2C
@@ -221,7 +227,7 @@ void I2C_init(void) {
 }
 
 // Send data buffer via I2C bus and stop
-void I2C_writeBuffer(uint8_t* buf, uint16_t len) {
+void I2C_writeBuffer(const uint8_t* buf, uint16_t len) {
   while(len--) I2C_write(*buf++);                 // write buffer
   I2C_stop();                                     // stop transmission
 }

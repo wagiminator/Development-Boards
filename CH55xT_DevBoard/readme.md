@@ -106,7 +106,7 @@ The [CH55x Software Development Kit](https://github.com/Blinkinlabs/ch554_sdcc) 
 # Example Software
 The following examples are included. They use the [MCU Templates](https://github.com/wagiminator/MCU-Templates) and their libraries. The USB examples use shared VID/PID pairs for testing purposes only.
 
-Some of the older examples (e.g. blink, capsblock, cdc_adc) are not yet based on the current MCU Templates. They contain their own copy of the flash tool in the *tools* folder, which is called via `python3` by the makefile. They can also be uploaded with the pip version of the tool. The examples with an *.ino* file can also be compiled and uploaded with the Arduino IDE (see the instructions in the *.ino* file).
+The examples with an *.ino* file can also be compiled and uploaded with the Arduino IDE (see the instructions in the *.ino* file).
 
 | Example | Description |
 |:-|:-|

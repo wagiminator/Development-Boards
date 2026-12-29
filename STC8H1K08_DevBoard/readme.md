@@ -92,8 +92,6 @@ An unofficial Arduino core for STC8 microcontrollers can be found [here](https:/
 # Example Software
 The following examples are included. They use the [MCU Templates](https://github.com/wagiminator/MCU-Templates) and their libraries. By default, the firmware is uploaded with `make flash` via the UART bootloader (stc8isp). The serial interface (UART1) is connected to the integrated USB-to-serial converter.
 
-Some of the older examples (e.g. adc_vdd, blink, debug) are not yet based on the current MCU Templates. They contain their own copy of the flash tool in the *tools* folder, which is called via `python3` by the makefile. They can also be uploaded with the pip version of the tool.
-
 | Example | Description |
 |:-|:-|
 | [adc_vdd](https://github.com/wagiminator/Development-Boards/tree/main/STC8H1K08_DevBoard/software/adc_vdd) | Samples supply voltage (VDD) using analog to serial converter (ADC) and internal reference voltage (VREF). Sends it once a second via UART. |

@@ -36,7 +36,7 @@ int main(void) {
   
   // Loop
   while(1) {
-    DLY_ms(500);           // wait a second
+    DLY_ms(1000);          // wait a second
     PIN_toggle(PIN_LED);   // toggle LED
     DEBUG_out("Hello!");   // send string
   }

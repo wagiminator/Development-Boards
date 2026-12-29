@@ -32,16 +32,35 @@ extern "C" {
 #define EP1_SIZE        8
 #define EP2_SIZE        64
 
-#define EP0_BUF_SIZE    EP_BUF_SIZE(EP0_SIZE)
-#define EP1_BUF_SIZE    EP_BUF_SIZE(EP1_SIZE)
-#define EP2_BUF_SIZE    EP_BUF_SIZE(EP2_SIZE) + 64
+#define EP0_BUF_SIZE    64
+#define EP1_BUF_SIZE    64
+#define EP2_BUF_SIZE    128
 
-#define EP_BUF_SIZE(x)  (x+2<64 ? x+2 : 64)
+// (64 bytes per direction, if OUT and IN are used: OUT at offset 0, IN at offset 64)
 
 // Endpoint buffers
 extern uint8_t __attribute__((aligned(4))) EP0_buffer[];
 extern uint8_t __attribute__((aligned(4))) EP1_buffer[];
 extern uint8_t __attribute__((aligned(4))) EP2_buffer[];
+
+// ===================================================================================
+// Custom External USB Handler Functions and Defines
+// ===================================================================================
+// External USB handler functions
+uint8_t CDC_control(void);
+void CDC_EP_init(void);
+void CDC_EP0_OUT(void);
+void CDC_EP2_IN(void);
+void CDC_EP2_OUT(void);
+
+// Custom USB handler functions
+#define USB_INIT_endpoints        CDC_EP_init   // custom USB EP init handler
+#define USB_CLASS_SETUP_handler   CDC_control   // handle custom class requests
+#define USB_CLASS_OUT_handler     CDC_EP0_OUT   // handle class out
+
+// Endpoint callback functions
+#define EP2_IN_callback           CDC_EP2_IN
+#define EP2_OUT_callback          CDC_EP2_OUT
 
 // ===================================================================================
 // Device and Configuration Descriptors

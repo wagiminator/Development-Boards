@@ -46,4 +46,5 @@ int main(void) {
       }
     }
   }
+  while(1);                               // failed, nothing to do anymore
 }

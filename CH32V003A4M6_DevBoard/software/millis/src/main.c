@@ -45,7 +45,7 @@ int main(void) {
   // Loop
   while(1) {
     PIN_toggle(PIN_LED);            // toggle LED on/off
-    while(MIL_read() < nexttime);   // wait for next time
-    nexttime += 100;                // increase next timeby 100 milliseconds
+    while((int32_t)(MIL_read() - nexttime) < 0); // wait for next time
+    nexttime += 100;                // increase next time by 100 milliseconds
   }
 }

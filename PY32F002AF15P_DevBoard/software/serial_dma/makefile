@@ -2,9 +2,9 @@
 # Project Makefile
 # ===================================================================================
 # Project:  PY32F002 Example
-# Author:   Stefan Wagner
+# Authors:  Stefan Wagner, frak0d
 # Year:     2023
-# URL:      https://github.com/wagiminator    
+# URL:      https://github.com/wagiminator
 # ===================================================================================
 # Install toolchain:
 #   sudo apt install build-essential gcc-arm-none-eabi
@@ -12,99 +12,106 @@
 #   pip install puyaisp
 #
 # Type "make flash" in the command line.
+#
+# For C++ see the commented CC and CFLAGS lines below
 # ===================================================================================
 
 # Files and Folders
-TARGET   = serial_dma
-INCLUDE  = include
+PROJECT  = serial_dma
 SOURCE   = src
-BIN      = bin
+OUTPUT   = bin
+INCLUDE  = -I$(SOURCE)
 
 # Microcontroller Settings
+TARGET   = py32f002ax5
 F_CPU    = 24000000
-LDSCRIPT = ld/py32f002ax5.ld
+LDSCRIPT = ld/$(TARGET).ld
 CPUARCH  = -mcpu=cortex-m0plus -mthumb
 
 # Toolchain
 PREFIX   = arm-none-eabi
 CC       = $(PREFIX)-gcc
+# CC       = $(PREFIX)-g++
 OBJCOPY  = $(PREFIX)-objcopy
 OBJDUMP  = $(PREFIX)-objdump
 OBJSIZE  = $(PREFIX)-size
-ISPTOOL  = puyaisp -f $(BIN)/$(TARGET).bin
-CLEAN    = rm -f *.lst *.obj *.cof *.list *.map *.eep.hex *.o *.d
+ISPTOOL  = puyaisp -f $(OUTPUT)/$(PROJECT).bin
+# ISPTOOL  = pyocd load $(OUTPUT)/$(PROJECT).bin -t $(TARGET)
+
+# NOTE: do not use -flto and -nostartfiles together for a C++ project (remove
+# -nostartfiles from LDFLAGS). For C projects it saves 200 bytes of flash and
+# 36 bytes of SRAM.
 
 # Compiler Flags
-CFLAGS   = -g -Os -flto $(CPUARCH) -DF_CPU=$(F_CPU) -I$(INCLUDE) -I$(SOURCE) -I.
-CFLAGS  += -fdata-sections -ffunction-sections -fno-builtin -fno-common -Wall
-LDFLAGS  = -T$(LDSCRIPT) -static -lc -lm -nostartfiles -nostdlib -lgcc
-LDFLAGS += -Wl,--gc-sections,--build-id=none --specs=nano.specs --specs=nosys.specs
-CFILES   = $(wildcard ./*.c) $(wildcard $(SOURCE)/*.c) $(wildcard $(SOURCE)/*.S)
+CSTD    := $(shell $(CC) -std=gnu23 -E -x c /dev/null >/dev/null 2>&1 && echo gnu23 || echo gnu2x)
+CFLAGS   = -Os -flto -std=$(CSTD) -Wall
+# CFLAGS   = -Os -flto -std=c++26 -fno-exceptions -fno-rtti -Wall -Wno-volatile -Wno-register -fpermissive
+CFLAGS  += $(INCLUDE) $(CPUARCH) -DF_CPU=$(F_CPU) -fdata-sections -ffunction-sections -fno-builtin -fno-common
+LDFLAGS  = -T$(LDSCRIPT) -nostartfiles --specs=nano.specs --specs=nosys.specs
+LDFLAGS += -Wl,--gc-sections,--build-id=none,--print-memory-usage
+LDFLAGS += $(shell $(CC) -Wl,--no-warn-rwx-segments -Wl,--version >/dev/null 2>&1 && echo -Wl,--no-warn-rwx-segments)
+CFILES   = $(wildcard $(SOURCE)/*.c) $(wildcard $(SOURCE)/*.cpp) $(wildcard $(SOURCE)/*.S)
+CFILES  += $(wildcard $(SOURCE)/*/*.c) $(wildcard $(SOURCE)/*/*.cpp) $(wildcard $(SOURCE)/*/*.S)
 
 # Symbolic Targets
 help:
 	@echo "Use the following commands:"
-	@echo "make all       compile and build $(TARGET).elf/.bin/.hex/.asm"
-	@echo "make hex       compile and build $(TARGET).hex"
-	@echo "make asm       compile and disassemble to $(TARGET).asm"
-	@echo "make bin       compile and build $(TARGET).bin"
+	@echo "make all       compile and build $(PROJECT).elf/.bin/.hex/.asm"
+	@echo "make hex       compile and build $(PROJECT).hex"
+	@echo "make asm       compile and disassemble to $(PROJECT).asm"
+	@echo "make bin       compile and build $(PROJECT).bin"
 	@echo "make flash     compile and upload to MCU"
 	@echo "make clean     remove all build files"
 
-$(BIN)/$(TARGET).elf: $(CFILES)
-	@echo "Building $(BIN)/$(TARGET).elf ..."
-	@mkdir -p $(BIN)
+$(OUTPUT)/$(PROJECT).elf: $(CFILES)
+	@echo "Building $(OUTPUT)/$(PROJECT).elf ..."
+	@mkdir -p $(OUTPUT)
 	@$(CC) -o $@ $^ $(CFLAGS) $(LDFLAGS)
 
-$(BIN)/$(TARGET).lst: $(BIN)/$(TARGET).elf
-	@echo "Building $(BIN)/$(TARGET).lst ..."
-	@$(OBJDUMP) -S $^ > $(BIN)/$(TARGET).lst
+$(OUTPUT)/$(PROJECT).lst: $(OUTPUT)/$(PROJECT).elf
+	@echo "Building $(OUTPUT)/$(PROJECT).lst ..."
+	@$(OBJDUMP) -S $^ > $(OUTPUT)/$(PROJECT).lst
 
-$(BIN)/$(TARGET).map: $(BIN)/$(TARGET).elf
-	@echo "Building $(BIN)/$(TARGET).map ..."
-	@$(OBJDUMP) -t $^ > $(BIN)/$(TARGET).map
+$(OUTPUT)/$(PROJECT).map: $(OUTPUT)/$(PROJECT).elf
+	@echo "Building $(OUTPUT)/$(PROJECT).map ..."
+	@$(OBJDUMP) -t $^ > $(OUTPUT)/$(PROJECT).map
 
-$(BIN)/$(TARGET).bin: $(BIN)/$(TARGET).elf
-	@echo "Building $(BIN)/$(TARGET).bin ..."
-	@$(OBJCOPY) -O binary $< $(BIN)/$(TARGET).bin
+$(OUTPUT)/$(PROJECT).bin: $(OUTPUT)/$(PROJECT).elf
+	@echo "Building $(OUTPUT)/$(PROJECT).bin ..."
+	@$(OBJCOPY) -O binary $< $(OUTPUT)/$(PROJECT).bin
 
-$(BIN)/$(TARGET).hex: $(BIN)/$(TARGET).elf
-	@echo "Building $(BIN)/$(TARGET).hex ..."
-	@$(OBJCOPY) -O ihex $< $(BIN)/$(TARGET).hex
+$(OUTPUT)/$(PROJECT).hex: $(OUTPUT)/$(PROJECT).elf
+	@echo "Building $(OUTPUT)/$(PROJECT).hex ..."
+	@$(OBJCOPY) -O ihex $< $(OUTPUT)/$(PROJECT).hex
 
-$(BIN)/$(TARGET).asm: $(BIN)/$(TARGET).elf
-	@echo "Disassembling to $(BIN)/$(TARGET).asm ..."
-	@$(OBJDUMP) -d $(BIN)/$(TARGET).elf > $(BIN)/$(TARGET).asm
+$(OUTPUT)/$(PROJECT).asm: $(OUTPUT)/$(PROJECT).elf
+	@echo "Disassembling to $(OUTPUT)/$(PROJECT).asm ..."
+	@$(OBJDUMP) -d $(OUTPUT)/$(PROJECT).elf > $(OUTPUT)/$(PROJECT).asm
 
-all:	$(BIN)/$(TARGET).lst $(BIN)/$(TARGET).map $(BIN)/$(TARGET).bin $(BIN)/$(TARGET).hex $(BIN)/$(TARGET).asm size
+all:	$(OUTPUT)/$(PROJECT).lst $(OUTPUT)/$(PROJECT).map $(OUTPUT)/$(PROJECT).bin $(OUTPUT)/$(PROJECT).hex $(OUTPUT)/$(PROJECT).asm size
 
-elf:	$(BIN)/$(TARGET).elf removetemp size
+elf:	$(OUTPUT)/$(PROJECT).elf
 
-bin:	$(BIN)/$(TARGET).bin removetemp size removeelf
+bin:	$(OUTPUT)/$(PROJECT).bin size removeelf
 
-hex:	$(BIN)/$(TARGET).hex removetemp size removeelf
+hex:	$(OUTPUT)/$(PROJECT).hex size removeelf
 
-asm:	$(BIN)/$(TARGET).asm removetemp size removeelf
+asm:	$(OUTPUT)/$(PROJECT).asm removeelf
 
-flash:	$(BIN)/$(TARGET).bin size removeelf
+flash:	$(OUTPUT)/$(PROJECT).bin size removeelf
 	@echo "Uploading to MCU ..."
 	@$(ISPTOOL)
 
 clean:
 	@echo "Cleaning all up ..."
-	@$(CLEAN)
-	@rm -f $(BIN)/$(TARGET).elf $(BIN)/$(TARGET).lst $(BIN)/$(TARGET).map $(BIN)/$(TARGET).bin $(BIN)/$(TARGET).hex $(BIN)/$(TARGET).asm
+	@rm -rf $(OUTPUT)
 
 size:
 	@echo "------------------"
-	@echo "FLASH: $(shell $(OBJSIZE) -d $(BIN)/$(TARGET).elf | awk '/[0-9]/ {print $$1 + $$2}') bytes"
-	@echo "SRAM:  $(shell $(OBJSIZE) -d $(BIN)/$(TARGET).elf | awk '/[0-9]/ {print $$2 + $$3}') bytes"
+	@echo "FLASH: $(shell $(OBJSIZE) -d $(OUTPUT)/$(PROJECT).elf | awk '/[0-9]/ {print $$1 + $$2}') bytes"
+	@echo "SRAM:  $(shell $(OBJSIZE) -d $(OUTPUT)/$(PROJECT).elf | awk '/[0-9]/ {print $$2 + $$3}') bytes"
 	@echo "------------------"
 
-removetemp:
-	@echo "Removing temporary files ..."
-	@$(CLEAN)
-
 removeelf:
-	@echo "Removing $(BIN)/$(TARGET).elf ..."
-	@rm -f $(BIN)/$(TARGET).elf
+	@echo "Removing $(OUTPUT)/$(PROJECT).elf ..."
+	@rm -f $(OUTPUT)/$(PROJECT).elf

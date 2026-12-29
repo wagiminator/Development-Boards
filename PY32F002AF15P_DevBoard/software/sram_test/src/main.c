@@ -46,7 +46,7 @@ int main (void) {
       addr = SRAM_BASE + (1024 * i) - 1;    // calculate last address of current KB
       DEBUG_print("Testing address 0x");    // info
       DEBUG_printW(addr);                   // print SRAM address to be tested
-      *(uint8_t*)addr = 0x00;               // write to SRAM address, hangs if invalid
+      *(volatile uint8_t*)addr = 0x00;               // write to SRAM address, hangs if invalid
       DEBUG_print(" - passed ");            // ok, it hasn't failed yet
       DEBUG_printD(i); DEBUG_println("KB"); // print SRAM size tested
     }

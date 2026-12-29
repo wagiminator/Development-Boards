@@ -1,5 +1,5 @@
 // ===================================================================================
-// UART with RX Interrupt and Ring Buffer for CH551, CH552 and CH554          * v1.0 *
+// UART with RX Interrupt and Ring Buffer for CH551, CH552 and CH554          * v1.1 *
 // ===================================================================================
 //
 // Functions available:
@@ -47,6 +47,7 @@
 // UART variables
 extern volatile __idata uint8_t UART_rptr;  // RX buffer read pointer
 extern volatile __idata uint8_t UART_wptr;  // RX buffer write pointer
+extern volatile __bit UART_readyFlag;       // ready to write flag
 
 // UART functions
 void UART_init(void);                       // init UART
@@ -54,10 +55,9 @@ char UART_read(void);                       // read byte from buffer
 void UART_write(char c);                    // write byte
 
 #define UART_available()  (UART_rptr != UART_wptr)
+#define UART_ready()      (UART_readyFlag)
 #if UART_PORT == 0
-  #define UART_ready()    (TI)
   void UART_interrupt(void) __interrupt(INT_NO_UART0);
 #else
-  #define UART_ready()    (U1TI)
   void UART_interrupt(void) __interrupt(INT_NO_UART1);
 #endif

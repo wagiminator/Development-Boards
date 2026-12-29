@@ -102,8 +102,6 @@ An unofficial Arduino core for STC8 microcontrollers can be found [here](https:/
 # Example Software
 The following examples are included. They use the [MCU Templates](https://github.com/wagiminator/MCU-Templates) and their libraries. By default, the firmware is uploaded with `make flash` via the USB bootloader (stc8usb). The USB examples use shared VID/PID pairs for testing purposes only.
 
-Some of the older examples (e.g. blink, pwm_fade, reset) are not yet based on the current MCU Templates. They contain their own copy of the flash tool in the *tools* folder, which is called via `python3` by the makefile. They can also be uploaded with the pip version of the tool.
-
 | Example | Description |
 |:-|:-|
 | [adc](https://github.com/wagiminator/Development-Boards/tree/main/STC8H8K64U_DevBoard/software/adc) | Reads the supply voltage and the analog value on pin P1.1 (A1) once a second and sends the results via USB CDC (virtual serial port). |

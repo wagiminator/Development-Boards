@@ -10,7 +10,7 @@
 volatile uint8_t  USB_SetupReq, USB_SetupTyp, USB_Config, USB_Addr;
 volatile uint16_t USB_SetupLen;
 volatile __bit    USB_ENUM_OK;
-__code uint8_t*   USB_pDescr;
+__code uint8_t* __data USB_pDescr;
 
 // ===================================================================================
 // Setup/Reset Endpoints

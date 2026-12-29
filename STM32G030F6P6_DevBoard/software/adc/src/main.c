@@ -38,6 +38,7 @@
 int main (void) {
   // Setup
   DEBUG_init();                     // init DEBUG (TX: PA2, BAUD: 115200, 8N1)
+  PIN_input_AN(PIN_ADC);            // set pin as analog input
   ADC_init();                       // init ADC
   ADC_slow();                       // slow sample rate -> more accurate
   
@@ -55,7 +56,6 @@ int main (void) {
     
     // Read and print calibration values
     DEBUG_printf("TSCAL1:  %d\n", ADC_TSCAL1);
-    DEBUG_printf("TSCAL2:  %d\n", ADC_TSCAL2);
     DEBUG_printf("VREFCAL: %d\n", ADC_VREFCAL);
 
     DLY_ms(1000);                                   // delay one second

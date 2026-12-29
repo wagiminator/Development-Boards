@@ -124,7 +124,7 @@ uint8_t I2C_nack(void) {
 }
 
 // Send data buffer via I2C bus and stop
-void I2C_writeBuffer(uint8_t* buf, uint16_t len) {
+void I2C_writeBuffer(const uint8_t* buf, uint16_t len) {
   while(len--) I2C_write(*buf++);                         // write buffer
   I2C_stop();                                             // stop transmission
 }

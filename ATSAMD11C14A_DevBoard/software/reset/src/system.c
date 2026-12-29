@@ -493,6 +493,18 @@ void __libc_init_array(void) {
 // ===================================================================================
 // C version of the SAMD11 Startup File
 // ===================================================================================
+#ifdef ARDUINO_ARCH_SAMD                // symbols of the Arduino core linker scripts
+  #define _sbss         __bss_start__
+  #define _ebss         __bss_end__
+  #define _sdata        __data_start__
+  #define _edata        __data_end__
+  #define _sidata       __etext
+  #define _estack       __StackTop
+  #define STACK_TOP     "__StackTop"
+#else                                   // symbols of the linker scripts in folder ld
+  #define STACK_TOP     "_estack"
+#endif
+
 extern uint32_t _sbss, _ebss, _sdata, _edata, _sidata;
 extern void _estack(void);
 
@@ -587,7 +599,7 @@ void Reset_Handler(void) {
   // Set stack pointer (also loaded by hardware from the vector table on reset,
   // but not necessarily when jumping from a bootloader)
   asm volatile(
-    " ldr  r0, =_estack     \n"
+    " ldr  r0, =" STACK_TOP "\n"
     " mov  sp, r0           \n"
     " bl   SYS_startup      \n"
     " .ltorg                \n"   // literal pool directly behind (no range problems)

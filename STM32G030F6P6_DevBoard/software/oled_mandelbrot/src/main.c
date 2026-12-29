@@ -48,7 +48,7 @@
 
 // OLED initialisation sequence
 const uint8_t OLED_INIT_CMD[] = {
-  OLED_CMD_MODE,                  // set commandmode
+  OLED_CMD_MODE,                  // set command mode
   0xA8, 0x3F,                     // set multiplex ratio  
   0x8D, 0x14,                     // set DC-DC enable  
   0x20, 0x00,                     // set horizontal addressing mode
@@ -63,7 +63,7 @@ const uint8_t OLED_INIT_CMD[] = {
 // Mandelbrot Set Functions
 // ===================================================================================
 #define MANDEL_WIDTH      128     // display width
-#define MANDEL_HEIGHT     64      // display hight
+#define MANDEL_HEIGHT     64      // display height
 #define MANDEL_MAX_ITER   50      // max iterations (50 .. 65525)
 #define MANDEL_BOUND      1024    // limit for iteration termination (min 1024)
 #define MANDEL_SCALE      256     // scale factor (recommended: 2 * MANDEL_WIDTH)

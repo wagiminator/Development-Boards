@@ -10,7 +10,9 @@
 //
 // Description:
 // ------------
-// Control built-in LED with RST button.
+// Control built-in LED with RST button. At the first start, the option bytes are
+// changed so that the RST pin becomes a normal GPIO pin (PD7). This takes effect
+// after the next reset, so press the RST button once after flashing.
 //
 // References:
 // -----------
@@ -38,7 +40,10 @@
 // ===================================================================================
 int main(void) {
   // Setup
-  FLASH_OB_RESET2GPIO();    // make RST pin a normal GPIO pin
+  if((FLASH_OB_USER_read() & FLASH_OB_RST_OFF) != FLASH_OB_RST_OFF) {
+    FLASH_OB_erase();       // erase option bytes prior to rewrite (only once)
+    FLASH_OB_RESET2GPIO();  // make RST pin a normal GPIO pin (after next reset)
+  }
   PIN_input_PU(PIN_RST);    // set RST pin as input with pullup
   PIN_output(PIN_LED);      // set LED pin as output
 

@@ -117,14 +117,12 @@ The [CH55x Software Development Kit](https://github.com/Blinkinlabs/ch554_sdcc) 
 # Example Software
 The following examples are included. They use the [MCU Templates](https://github.com/wagiminator/MCU-Templates) and their libraries. The USB host examples use a USB host stack based on WCH's examples. The serial output can be displayed with a serial monitor on the PC using the CH340N (USB-A male connector).
 
-Some of the older examples (e.g. host_analyzer) are not yet based on the current MCU Templates. They contain their own copy of the flash tool in the *tools* folder, which is called via `python3` by the makefile. They can also be uploaded with the pip version of the tool.
-
 | Example | Description |
 |:-|:-|
 | [blink](https://github.com/wagiminator/Development-Boards/tree/main/CH554E_HostDevBoard/software/blink) | Blink built-in BUSY LED (active low). |
 | [debug](https://github.com/wagiminator/Development-Boards/tree/main/CH554E_HostDevBoard/software/debug) | Sends a message once a second via UART1 and the CH340N USB-to-serial converter (115200 BAUD, 8N1). |
 | [eeprom](https://github.com/wagiminator/Development-Boards/tree/main/CH554E_HostDevBoard/software/eeprom) | Increments a boot counter in the data flash (EEPROM) at each start and sends a hex dump of the 128 bytes data flash via UART1 (115200 BAUD, 8N1). |
-| [host_analyzer](https://github.com/wagiminator/Development-Boards/tree/main/CH554E_HostDevBoard/software/host_analyzer) | Simple USB device analyzer based on the WCH example. Transfers information on connected USB devices (descriptors, HID reports) via the serial interface (9600 BAUD). |
+| [host_analyzer](https://github.com/wagiminator/Development-Boards/tree/main/CH554E_HostDevBoard/software/host_analyzer) | Simple USB device analyzer based on the WCH example. Transfers information on connected USB devices (descriptors, HID reports) via the serial interface (115200 BAUD). |
 | [host_barcode](https://github.com/wagiminator/Development-Boards/tree/main/CH554E_HostDevBoard/software/host_barcode) | Barcode scanner interface. Most USB barcode scanners identify themselves as a USB keyboard and "type" the scanned code followed by ENTER. |
 | [host_gamepad](https://github.com/wagiminator/Development-Boards/tree/main/CH554E_HostDevBoard/software/host_gamepad) | Shows changes of the reports of a USB gamepad or joystick connected to the USB host port via the serial interface. |
 | [host_hidraw](https://github.com/wagiminator/Development-Boards/tree/main/CH554E_HostDevBoard/software/host_hidraw) | Shows the raw HID reports of any USB HID device (keyboard, mouse, gamepad, joystick, game controller, etc.) connected to the USB host port via the serial interface. Useful for analyzing unknown HID devices. |

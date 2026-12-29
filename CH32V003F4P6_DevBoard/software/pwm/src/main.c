@@ -41,7 +41,7 @@ void PWM_PC0_start(void) {
   RCC->APB1PCENR |= RCC_TIM2EN;     // enable timer module
   RCC->APB2PCENR |= RCC_IOPCEN      // enable I/O Port C
                  |  RCC_AFIOEN;     // enable auxiliary I/O functions
-  GPIOC->CFGLR   |= 0b1001;         // set pin PC0 to output, push-pull, 100Mhz, auxiliary
+  GPIOC->CFGLR    = (GPIOC->CFGLR & ~0b1111) | 0b1001;         // set pin PC0 to output, push-pull, 100Mhz, auxiliary
   TIM2->CCER     |= TIM_CC3E;       // enable channel 3 output
   TIM2->CHCTLR2  |= TIM_OC3M;       // set PWM mode 2
   TIM2->CTLR1    |= TIM_CEN;        // enable timer
@@ -57,11 +57,11 @@ void PWM_PC0_setDuty(uint16_t duty) {
 // ===================================================================================
 int main(void) {
   // Setup
+  uint16_t i = 0;                    // PWM duty cycle value
   PWM_PC0_start();                   // start PWM on pin PC0
 
   // Loop
   while(1) {
-    uint16_t i;
     while(++i) {                    // increase PWM duty cycle value
       PWM_PC0_setDuty(i);           // write PWM duty cycle value
       DLY_us(20);                   // delay a bit

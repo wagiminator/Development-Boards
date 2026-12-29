@@ -1,5 +1,5 @@
 // ===================================================================================
-// Data Flash ("EEPROM") Functions for CH551, CH552 and CH554                 * v1.0 *
+// Data Flash ("EEPROM") Functions for CH551, CH552 and CH554                 * v1.1 *
 // ===================================================================================
 //
 // 2022 by Stefan Wagner:   https://github.com/wagiminator

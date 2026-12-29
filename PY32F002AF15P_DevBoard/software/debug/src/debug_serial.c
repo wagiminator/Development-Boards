@@ -1,5 +1,5 @@
 // ===================================================================================
-// Basic Serial Debug Functions for PY32F0xx                                  * v1.1 *
+// Basic Serial Debug Functions for PY32F0xx                                  * v1.2 *
 // ===================================================================================
 // 2023 by Stefan Wagner:   https://github.com/wagiminator
 
@@ -17,7 +17,6 @@ void DEBUG_init(void) {
     GPIOA->MODER    = (GPIOA->MODER  & ~( ((uint32_t)0b11<<(2<<1)) ))
                                      |  ( ((uint32_t)0b10<<(2<<1)) );
     GPIOA->OTYPER  &=                  ~  ((uint32_t)0b1 <<(2<<0));
-    GPIOA->OSPEEDR |=                     ((uint32_t)0b11<<(2<<1));
     GPIOA->AFR[0]   = (GPIOA->AFR[0] & ~( ((uint32_t)0xf <<(2<<2)) ))
                                      |  ( ((uint32_t)0x1 <<(2<<2)) );
   #elif DEBUG_TX == 1
@@ -26,7 +25,6 @@ void DEBUG_init(void) {
     GPIOA->MODER    = (GPIOA->MODER  & ~( ((uint32_t)0b11<<(7<<1)) ))
                                      |  ( ((uint32_t)0b10<<(7<<1)) );
     GPIOA->OTYPER  &=                  ~  ((uint32_t)0b1 <<(7<<0));
-    GPIOA->OSPEEDR |=                     ((uint32_t)0b11<<(7<<1));
     GPIOA->AFR[0]   = (GPIOA->AFR[0] & ~( ((uint32_t)0xf <<(7<<2)) ))
                                      |  ( ((uint32_t)0x8 <<(7<<2)) );
   #elif DEBUG_TX == 2
@@ -35,7 +33,6 @@ void DEBUG_init(void) {
     GPIOA->MODER    = (GPIOA->MODER  & ~( ((uint32_t)0b11<<(9<<1)) ))
                                      |  ( ((uint32_t)0b10<<(9<<1)) );
     GPIOA->OTYPER  &=                  ~  ((uint32_t)0b1 <<(9<<0));
-    GPIOA->OSPEEDR |=                     ((uint32_t)0b11<<(9<<1));
     GPIOA->AFR[1]   = (GPIOA->AFR[1] & ~( ((uint32_t)0xf <<(1<<2)) ))
                                      |  ( ((uint32_t)0x1 <<(1<<2)) );
   #elif DEBUG_TX == 3
@@ -44,7 +41,6 @@ void DEBUG_init(void) {
     GPIOA->MODER    = (GPIOA->MODER  & ~( ((uint32_t)0b11<<(10<<1)) ))
                                      |  ( ((uint32_t)0b10<<(10<<1)) );
     GPIOA->OTYPER  &=                  ~  ((uint32_t)0b1 <<(10<<0));
-    GPIOA->OSPEEDR |=                     ((uint32_t)0b11<<(10<<1));
     GPIOA->AFR[1]   = (GPIOA->AFR[1] & ~( ((uint32_t)0xf <<(2<<2)) ))
                                      |  ( ((uint32_t)0x8 <<(2<<2)) );
   #elif DEBUG_TX == 4
@@ -53,7 +49,6 @@ void DEBUG_init(void) {
     GPIOA->MODER    = (GPIOA->MODER  & ~( ((uint32_t)0b11<<(14<<1)) ))
                                      |  ( ((uint32_t)0b10<<(14<<1)) );
     GPIOA->OTYPER  &=                  ~  ((uint32_t)0b1 <<(14<<0));
-    GPIOA->OSPEEDR |=                     ((uint32_t)0b11<<(14<<1));
     GPIOA->AFR[1]   = (GPIOA->AFR[1] & ~( ((uint32_t)0xf <<(6<<2)) ))
                                      |  ( ((uint32_t)0x1 <<(6<<2)) );
   #elif DEBUG_TX == 5
@@ -62,7 +57,6 @@ void DEBUG_init(void) {
     GPIOB->MODER    = (GPIOB->MODER  & ~( ((uint32_t)0b11<<(6<<1)) ))
                                      |  ( ((uint32_t)0b10<<(6<<1)) );
     GPIOB->OTYPER  &=                  ~  ((uint32_t)0b1 <<(6<<0));
-    GPIOB->OSPEEDR |=                     ((uint32_t)0b11<<(6<<1));
     GPIOB->AFR[0]   = (GPIOB->AFR[0] & ~( ((uint32_t)0xf <<(6<<2)) ))
                                      |  ( ((uint32_t)0x0 <<(6<<2)) );
   #elif DEBUG_TX == 6
@@ -71,7 +65,6 @@ void DEBUG_init(void) {
     GPIOB->MODER    = (GPIOB->MODER  & ~( ((uint32_t)0b11<<(8<<1)) ))
                                      |  ( ((uint32_t)0b10<<(8<<1)) );
     GPIOB->OTYPER  &=                  ~  ((uint32_t)0b1 <<(8<<0));
-    GPIOB->OSPEEDR |=                     ((uint32_t)0b11<<(8<<1));
     GPIOB->AFR[1]   = (GPIOB->AFR[1] & ~( ((uint32_t)0xf <<(0<<2)) ))
                                      |  ( ((uint32_t)0x8 <<(0<<2)) );
   #elif DEBUG_TX == 7
@@ -80,7 +73,6 @@ void DEBUG_init(void) {
     GPIOF->MODER    = (GPIOF->MODER  & ~( ((uint32_t)0b11<<(1<<1)) ))
                                      |  ( ((uint32_t)0b10<<(1<<1)) );
     GPIOF->OTYPER  &=                  ~  ((uint32_t)0b1 <<(1<<0));
-    GPIOF->OSPEEDR |=                     ((uint32_t)0b11<<(1<<1));
     GPIOF->AFR[0]   = (GPIOF->AFR[0] & ~( ((uint32_t)0xf <<(1<<2)) ))
                                      |  ( ((uint32_t)0x8 <<(1<<2)) );
   #elif DEBUG_TX == 8
@@ -89,7 +81,6 @@ void DEBUG_init(void) {
     GPIOF->MODER    = (GPIOF->MODER  & ~( ((uint32_t)0b11<<(3<<1)) ))
                                      |  ( ((uint32_t)0b10<<(3<<1)) );
     GPIOF->OTYPER  &=                  ~  ((uint32_t)0b1 <<(3<<0));
-    GPIOF->OSPEEDR |=                     ((uint32_t)0b11<<(3<<1));
     GPIOF->AFR[0]   = (GPIOF->AFR[0] & ~( ((uint32_t)0xf <<(3<<2)) ))
                                      |  ( ((uint32_t)0x0 <<(3<<2)) );
   #else
@@ -120,23 +111,23 @@ void DEBUG_println(const char* str) {
 }
 
 // For BCD conversion
-const uint32_t DIVIDER[] = {1, 10, 100, 1000, 10000, 100000, 1000000,
+static const uint32_t DIVIDER[] = {1, 10, 100, 1000, 10000, 100000, 1000000,
                             10000000, 100000000, 1000000000};
 
 // Print decimal value (BCD conversion by substraction method)
 void DEBUG_printD(uint32_t value) {
-  uint8_t digits   = 10;                      // print 10 digits
-  uint8_t leadflag = 0;                       // flag for leading spaces
-  while(digits--) {                           // for all digits digits
-    uint8_t digitval = 0;                     // start with digit value 0
-    uint32_t divider = DIVIDER[digits];       // read current divider
-    while(value >= divider) {                 // if current divider fits into the value
-      leadflag = 1;                           // end of leading spaces
-      digitval++;                             // increase digit value
-      value -= divider;                       // decrease value by divider
+  uint8_t digits   = 10;                          // print 10 digits
+  uint8_t leadflag = 0;                           // flag for leading spaces
+  while(digits--) {                               // for all digits digits
+    uint8_t digitval = 0;                         // start with digit value 0
+    uint32_t divider = DIVIDER[digits];           // read current divider
+    while(value >= divider) {                     // if current divider fits into the value
+      leadflag = 1;                               // end of leading spaces
+      digitval++;                                 // increase digit value
+      value -= divider;                           // decrease value by divider
     }
-    if(!digits)  leadflag++;                  // least digit has to be printed
-    if(leadflag) DEBUG_write(digitval + '0'); // print the digit
+    if(!digits)  leadflag++;                      // least digit has to be printed
+    if(leadflag) DEBUG_write(digitval + '0');     // print the digit
   }
 }
 
@@ -164,7 +155,7 @@ void DEBUG_printW(uint32_t value) {
 }
 
 // printf, supports %s, %c, %d, %u, %x, %b, %02d, %%
-void DEBUG_itoa(int32_t, int8_t, int8_t);
+void DEBUG_itoa(int32_t, int8_t, int32_t);
 static void DEBUG_vfprintf(const char *format, va_list arg);
 
 void DEBUG_printf(const char *format, ...) {
@@ -185,16 +176,16 @@ static void DEBUG_vfprintf(const char* str,  va_list arp) {
     }
     d = *str++;
     w = r = s = 0;
-    if(d == '%') {
+    if(d == '%') {                               // "%%" -> print '%'
       DEBUG_write(d);
-      d = *str++;
+      continue;
     }
     if(d == '0') {
       d = *str++;
       s = 1;
     }
     while((d >= '0') && (d <= '9')) {
-      w += w * 10 + (d - '0');
+      w = w * 10 + (d - '0');
       d = *str++;
     }
     if(s) w = -w;
@@ -208,10 +199,10 @@ static void DEBUG_vfprintf(const char* str,  va_list arp) {
       continue;
     }
     if(d =='\0') break;
-    else if(d == 'u') r =  10;
+    else if(d == 'u') r = 10;
     else if(d == 'd') r = -10;
-    else if(d == 'x') r =  16;
-    else if(d == 'b') r =  2;
+    else if(d == 'x') r = 16;
+    else if(d == 'b') r = 2;
     else str--;
     if(r == 0) continue;
     if(r > 0) DEBUG_itoa((uint32_t)va_arg(arp, int32_t), r, w);
@@ -219,9 +210,9 @@ static void DEBUG_vfprintf(const char* str,  va_list arp) {
   }
 }
 
-void DEBUG_itoa(int32_t val, int8_t rad, int8_t len) {
+void DEBUG_itoa(int32_t val, int8_t rad, int32_t len) {
   char c, sgn = 0, pad = ' ';
-  char s[20];
+  char s[34];                                     // 32 binary digits + sign
   uint8_t i = 0;
 
   if(rad < 0) {
@@ -235,7 +226,8 @@ void DEBUG_itoa(int32_t val, int8_t rad, int8_t len) {
     len = -len;
     pad = '0';
   }
-  if(len > 20) return;
+  if(len > 32) len = 32;
+  if(sgn && (pad == '0') && len) len--;           // sign is part of the field width
   do {
     c = (char)((uint32_t)val % rad);
     if (c >= 10) c += ('A' - 10);

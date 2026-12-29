@@ -1,11 +1,12 @@
 // ===================================================================================
-// Basic SPI Master Functions (TX only) for CH32V003                          * v1.0 *
+// Basic SPI Master Functions (TX only) for CH32V003                          * v1.2 *
 // ===================================================================================
 //
 // Functions available:
 // --------------------
 // SPI_init()               Init SPI with defined clock rate (see below)
 // SPI_write(d)             Transmit one data byte
+// SPI_writeBuffer(buf,len) Transmit buffer (*buf) with length (len)
 //
 // SPI_busy()               Check if SPI bus is busy
 // SPI_ready()              Check if SPI is ready to write
@@ -36,7 +37,7 @@ extern "C" {
 // SPI Parameters
 #define SPI_PRESC           2     // SPI_CLKRATE = F_CPU / (2 << SPI_PRESC + 1)
 
-// I2C Functions and Macros
+// SPI Functions and Macros
 #define SPI_busy()          (SPI1->STATR & SPI_STATR_BSY)
 #define SPI_ready()         (SPI1->STATR & SPI_STATR_TXE)
 
@@ -48,6 +49,7 @@ extern "C" {
 
 void SPI_init(void);
 void SPI_write(uint8_t data);
+void SPI_writeBuffer(const uint8_t* buf, uint16_t len);
 
 #ifdef __cplusplus
 };
