@@ -163,6 +163,7 @@ The following examples are included. They use the [MCU Templates](https://github
 - [STM32 ISP Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/STM32ISP)
 - [SWD Programmer Web App](https://wagiminator.github.io/apps/swdprog/)
 - [SWD Programmer Native App](https://github.com/wagiminator/MCU-Flash-Tools/tree/main/native_apps/SWDProg)
+- [WIA32 Embedded PLC Runtime](https://github.com/wia32-platform/WIA32_PLC_G030F6P6) - third-party PLC virtual machine for the STM32G030F6P6
 
 ![STM32G030F6P6_DevBoard_pic2.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/STM32G030F6P6_DevBoard/documentation/STM32G030F6P6_DevBoard_pic2.jpg)
 ![STM32G030F6P6_DevBoard_pic3.jpg](https://raw.githubusercontent.com/wagiminator/Development-Boards/main/STM32G030F6P6_DevBoard/documentation/STM32G030F6P6_DevBoard_pic3.jpg)
